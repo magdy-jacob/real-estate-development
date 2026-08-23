@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* ============================================================
+   REAL ESTATE DEVELOPMENT — DESIGN SYSTEM
+   Tailwind v4 CSS-first configuration
+   ============================================================ */
+
+@theme {
+  /* ── Brand Colors ── */
+  --color-brand-dark: #0f3d2e;
+  --color-brand-secondary: #386b4a;
+  --color-brand-muted: #a7b89a;
+  --color-brand-soft: #e7ede6;
+  --color-brand-offwhite: #f9faf8;
+  --color-brand-gold: #c9a84c;
+  --color-brand-gold-light: #e0c97a;
+
+  /* Semantic */
+  --color-background: var(--color-brand-offwhite);
+  --color-foreground: var(--color-brand-dark);
+
+  /* ── Typography ── */
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-montserrat: "Montserrat", system-ui, sans-serif;
+  --font-alexandria: "Alexandria", system-ui, sans-serif;
+
+  /* ── Animation ── */
+  --animate-shimmer: shimmer 2s ease-in-out infinite;
+  --animate-bounce-slow: bounce-slow 2s ease-in-out infinite;
+}
+
+/* ── Custom Keyframes ── */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-6px);
+    opacity: 0.8;
+  }
+}
+
+/* ── Shimmer Utility ── */
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    #e7ede6 25%,
+    #dde5db 50%,
+    #e7ede6 75%
+  );
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+.animate-bounce-slow {
+  animation: var(--animate-bounce-slow);
+}
+
+/* ── Global Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-brand-offwhite);
+  color: var(--color-brand-dark);
+  font-family: var(--font-montserrat);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-brand-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-secondary);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-gold);
+}
+
+/* ── Typography Defaults ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cormorant);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+/* Arabic context */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4 {
+  font-family: var(--font-alexandria);
+  font-weight: 500;
+}
+
+/* ── Selection ── */
+::selection {
+  background: var(--color-brand-gold);
+  color: white;
+}
+
+/* ── Focus styles ── */
+:focus-visible {
+  outline: 1px solid var(--color-brand-gold);
+  outline-offset: 2px;
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ── Video behavior ── */
+video {
+  display: block;
+}
+
+/* ── Utility: no-scrollbar ── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
