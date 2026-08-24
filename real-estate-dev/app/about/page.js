@@ -78,7 +78,7 @@ export default function AboutPage() {
                   ? "text-4xl md:text-5xl lg:text-6xl font-alexandria font-medium"
                   : "text-4xl md:text-5xl lg:text-6xl font-cormorant font-light"
               }`}
-              style={{ whiteSpace: "pre-line" }}
+              style={{ whiteSpace: "pre-line" ,...(isArabic && { lineHeight: "inherit" }) }}
             >
               {isArabic ? c.hero.headlineAr : c.hero.headlineEn}
             </motion.h1>

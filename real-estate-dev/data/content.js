@@ -24,8 +24,8 @@ export const siteConfig = {
     snapchat:  "#",
   },
   copyright: {
-    en: "© 2026 Real Estate Development. All rights reserved.",
-    ar: "© 2026 تطوير عقاري. جميع الحقوق محفوظة.",
+    en: "© 2026 Maged jacob. All rights reserved.",
+    ar: "© 2026 مجدي يعقوب جميع الحقوق محفوظة.",
   },
 };
 
@@ -166,7 +166,7 @@ export const companyNumbers = [
   { prefix: "01", prefixAr: "٠١", labelEn: "Signature Development", labelAr: "مشروع مميز" },
   { prefix: "24+", prefixAr: "+٢٤", labelEn: "Residences", labelAr: "وحدة سكنية" },
   { prefix: "06", prefixAr: "٠٦", labelEn: "Years of Development", labelAr: "سنوات من التطوير" },
-  { prefix: "SAR X+", prefixAr: "+X ر.س", labelEn: "Development Value (Demo)", labelAr: "قيمة التطوير (تجريبي)" },
+  { prefix: "30M+", prefixAr: "٣٠ مليون", labelEn: "Development Value", labelAr: "قيمة التطوير" },
 ];
 
 // =============================================================================

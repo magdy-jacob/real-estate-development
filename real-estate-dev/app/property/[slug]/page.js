@@ -3,73 +3,19 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, use } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { use } from "react";
 import Navbar from "@/components/Navbar";
-import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Breadcrumb from "@/components/Breadcrumb";
 import { useLanguage } from "@/context/LanguageContext";
-import { getPropertyBySlug } from "@/data/properties";
+import { getPropertyBySlug, properties } from "@/data/properties";
 
-import PropertyDeepDive from "@/components/PropertyDeepDive";
-
-/* ── Gallery sub-component ── */
-function Gallery({ images, title }) {
-  const [active,    setActive]    = useState(0);
-  const [loaded,    setLoaded]    = useState({});
-
-  return (
-    <div>
-      {/* Main image */}
-      <div className="relative overflow-hidden" style={{ aspectRatio: "4/3" }}>
-        {!loaded[active] && (
-          <div className="absolute inset-0 bg-brand-dark/10 animate-shimmer" />
-        )}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-            className="absolute inset-0"
-          >
-            <Image
-              src={images[active]}
-              alt={`${title} — ${active + 1}`}
-              fill
-              className={`object-cover transition-opacity duration-500 ${loaded[active] ? "opacity-100" : "opacity-0"}`}
-              sizes="(max-width: 1024px) 100vw, 58vw"
-              priority={active === 0}
-              onLoad={() => setLoaded((p) => ({ ...p, [active]: true }))}
-            />
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      {/* Thumbnails */}
-      {images.length > 1 && (
-        <div className="grid grid-cols-4 gap-1.5 mt-1.5">
-          {images.map((src, i) => (
-            <button
-              key={i}
-              onClick={() => setActive(i)}
-              aria-label={`Image ${i + 1}`}
-              className={`relative overflow-hidden border transition-all duration-200 ${
-                i === active ? "border-brand-gold opacity-100" : "border-transparent opacity-50 hover:opacity-80"
-              }`}
-              style={{ aspectRatio: "4/3" }}
-            >
-              <Image src={src} alt={`Thumb ${i + 1}`} fill className="object-cover" sizes="20vw" />
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
+// New modular components for specific sections
+import FullscreenGallery from "./FullscreenGallery";
+import FloorPlanViewer from "./FloorPlanViewer";
+import PropertyContactForm from "./PropertyContactForm";
+import RelatedResidences from "./RelatedResidences";
 
 /* ── Page ── */
 export default function PropertyPage({ params }) {
@@ -79,6 +25,7 @@ export default function PropertyPage({ params }) {
 
   if (!property) notFound();
 
+  // Helper variables for translations
   const title       = isArabic ? property.titleAr       : property.titleEn;
   const location    = isArabic ? property.locationAr    : property.locationEn;
   const type        = isArabic ? property.typeAr        : property.typeEn;
@@ -88,10 +35,25 @@ export default function PropertyPage({ params }) {
   const area        = isArabic ? property.areaAr        : property.area;
   const beds        = isArabic ? property.bedroomsAr    : `${property.bedrooms}`;
   const baths       = isArabic ? property.bathroomsAr   : `${property.bathrooms}`;
+  const parking     = isArabic ? property.parkingAr     : `${property.parking || '-'}`;
+  const floors      = isArabic ? property.floorsAr      : `${property.floors || '-'}`;
   const completion  = isArabic ? property.completionDateAr : property.completionDate;
+  const availabilityStatus = isArabic ? property.availability?.statusAr || property.statusAr : property.availability?.status || property.status;
 
-  const specLabel = isArabic ? "text-xs font-alexandria" : "text-[9px] tracking-[0.22em] uppercase font-montserrat";
-  const specValue = isArabic ? "text-sm font-alexandria" : "text-xs font-montserrat font-medium";
+  // Formatting helpers
+  const labelClass = isArabic ? "text-xs font-alexandria text-brand-dark/40 mb-1" : "text-[9px] tracking-[0.2em] uppercase font-montserrat text-brand-dark/40 mb-1";
+  const valueClass = isArabic ? "text-sm font-alexandria text-brand-dark" : "text-sm font-montserrat font-medium text-brand-dark";
+  const sectionTitleClass = isArabic ? "font-alexandria text-2xl lg:text-3xl font-medium" : "font-cormorant text-3xl lg:text-4xl font-light";
+  const sectionLabelClass = isArabic ? "font-alexandria text-xs text-brand-secondary tracking-wide uppercase" : "font-montserrat text-[9px] tracking-[0.3em] uppercase text-brand-secondary";
+
+  const renderSectionHeader = (titleEn, titleAr) => (
+    <div className="flex items-center gap-3 mb-10">
+      <div className="w-5 h-px bg-brand-gold flex-shrink-0" />
+      <h2 className={sectionLabelClass}>
+        {isArabic ? titleAr : titleEn}
+      </h2>
+    </div>
+  );
 
   return (
     <>
@@ -99,159 +61,402 @@ export default function PropertyPage({ params }) {
       <main dir={isArabic ? "rtl" : "ltr"} className="bg-brand-offwhite min-h-screen">
         
         {/* Compact Breadcrumb Section */}
-        <section className="pt-28 pb-4 px-6 md:px-12 lg:px-20">
-          <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <section className="pt-28 pb-4 px-6 md:px-12 lg:px-20 border-b border-brand-dark/5">
+          <div className="max-w-7xl mx-auto">
             <Breadcrumb label={title} arabicLabel={title} />
           </div>
         </section>
 
-        {/* Content Section */}
-        <section className="py-12 md:py-16">
+        {/* 01 — PROPERTY HERO */}
+        <section className="py-12 md:py-16 border-b border-brand-dark/5">
           <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
               
-              {/* Primary Image & Gallery — 7 cols */}
-              <div className="lg:col-span-7">
-                <Gallery images={property.gallery} title={title} />
+              {/* Image (Left) */}
+              <div className="lg:col-span-7 relative aspect-[4/3] w-full overflow-hidden">
+                <Image 
+                  src={property.heroImage || property.image} 
+                  alt={title} 
+                  fill 
+                  priority
+                  className="object-cover" 
+                />
               </div>
 
-              {/* Property Information — 5 cols */}
-              <div className="lg:col-span-5">
-                <div className="lg:sticky lg:top-28">
-                  {/* Title & Location */}
-                  <div className="mb-6 pb-6 border-b border-brand-dark/8">
-                    <p className={`text-brand-secondary mb-2 ${
-                      isArabic ? "text-xs font-alexandria" : "text-[9px] tracking-[0.22em] uppercase font-montserrat"
-                    }`}>
-                      {location}
-                    </p>
-                    <h1 className={`text-brand-dark leading-tight ${
-                      isArabic
-                        ? "text-3xl md:text-4xl lg:text-5xl font-alexandria font-medium"
-                        : "text-4xl md:text-5xl lg:text-5xl font-cormorant font-light"
-                    }`}>
-                      {title}
-                    </h1>
-                  </div>
-
-                  {/* Price */}
-                  <div className="mb-3 pb-2 ">
-                    <p className={`${specLabel} text-brand-dark/35 mb-1`}>
-                      {isArabic ? "السعر" : "Price"}
-                    </p>
-                    <p className="font-cormorant text-3xl md:text-4xl text-brand-dark font-light">{price}</p>
-                  </div>
-
-                  {/* Specs Grid */}
-                  <div className="grid grid-cols-2 gap-y-5 gap-x-4 mb-6">
-                    {[
-                      { label: isArabic ? "النوع"         : "Type",       value: type       },
-                      { label: isArabic ? "المساحة"       : "Area",       value: area       },
-                      { label: isArabic ? "غرف النوم"     : "Bedrooms",   value: beds       },
-                      { label: isArabic ? "الحمامات"      : "Bathrooms",  value: baths      },
-                      { label: isArabic ? "موعد التسليم"  : "Completion", value: completion },
-                    ].map(({ label, value }) => (
-                      <div key={label} className="border-t border-brand-dark/8 pt-3">
-                        <p className={`${specLabel} text-brand-dark/35 mb-0.5`}>{label}</p>
-                        <p className={specValue + " text-brand-dark"}>{value}</p>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Status */}
-                  <div className={`inline-flex items-center gap-2 border border-brand-secondary/25 px-3 py-1.5 mb-8 ${
-                    isArabic ? "flex-row-reverse" : ""
+              {/* Info (Right) */}
+              <div className="lg:col-span-5 flex flex-col justify-center h-full">
+                <div className="mb-8">
+                  <p className={`text-brand-secondary mb-3 ${labelClass}`}>
+                    {property.project || title} — {location}
+                  </p>
+                  <h1 className={`text-brand-dark leading-tight mb-4 ${
+                    isArabic
+                      ? "text-4xl md:text-5xl lg:text-5xl font-alexandria font-medium"
+                      : "text-4xl md:text-5xl lg:text-6xl font-cormorant font-light"
                   }`}>
-                    <span className={`w-1.5 h-1.5 rounded-full ${
-                      property.status === "Available" ? "bg-green-400" : "bg-brand-gold"
-                    }`} />
-                    <span className={`text-brand-secondary ${
-                      isArabic ? "text-xs font-alexandria" : "text-[9px] tracking-[0.12em] uppercase font-montserrat"
-                    }`}>
-                      {isArabic ? property.statusAr : property.status}
-                    </span>
-                  </div>
+                    {title}
+                  </h1>
+                  <p className={valueClass}>{type}</p>
+                </div>
 
-                  {/* CTA */}
-                  <div className={`flex flex-col gap-3 ${isArabic ? "md:flex-row-reverse md:gap-4" : "md:flex-row md:gap-4"}`}>
-                    <Link
-                      href="/contact"
-                      className={`group flex items-center justify-center gap-3 bg-brand-dark text-brand-offwhite px-6 py-4 flex-1 hover:bg-brand-secondary transition-colors duration-350 ${
-                        isArabic ? "flex-row-reverse font-alexandria text-sm" : "font-montserrat text-[10px] tracking-[0.18em] uppercase"
-                      }`}
-                    >
-                      {isArabic ? "احجز زيارة خاصة" : "Book a Private Viewing"}
-                      <span className={`text-brand-gold transition-transform duration-300 ${
-                        isArabic ? "group-hover:-translate-x-1" : "group-hover:translate-x-1"
-                      }`}>
-                        {isArabic ? "←" : "→"}
-                      </span>
-                    </Link>
-                    <button
-                      className={`flex items-center justify-center gap-3 border border-brand-dark/20 text-brand-dark px-6 py-4 flex-1 hover:border-brand-dark hover:bg-brand-dark hover:text-brand-offwhite transition-all duration-350 ${
-                        isArabic ? "font-alexandria text-sm" : "font-montserrat text-[10px] tracking-[0.18em] uppercase"
-                      }`}
-                    >
-                      {isArabic ? "طلب الكتيب" : "Request Brochure"}
-                    </button>
+                <div className="grid grid-cols-2 gap-y-6 gap-x-4 mb-8">
+                  <div className="border-t border-brand-dark/10 pt-3">
+                    <p className={labelClass}>{isArabic ? "السعر الابتدائي" : "Starting Price"}</p>
+                    <p className="font-cormorant text-2xl md:text-3xl text-brand-dark">{price}</p>
+                  </div>
+                  <div className="border-t border-brand-dark/10 pt-3">
+                    <p className={labelClass}>{isArabic ? "الحالة" : "Availability"}</p>
+                    <div className="flex items-center gap-2 mt-1.5">
+                      <span className={`w-2 h-2 rounded-full ${
+                        availabilityStatus.toLowerCase() === "available" || availabilityStatus === "متاح" 
+                          ? "bg-green-500" : "bg-brand-gold"
+                      }`} />
+                      <p className={valueClass}>{availabilityStatus}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
 
+                <div className="grid grid-cols-3 gap-y-4 gap-x-4 mb-10 border-t border-b border-brand-dark/10 py-6">
+                  <div>
+                    <p className={labelClass}>{isArabic ? "المساحة" : "Area"}</p>
+                    <p className={valueClass}>{area}</p>
+                  </div>
+                  <div>
+                    <p className={labelClass}>{isArabic ? "غرف النوم" : "Bedrooms"}</p>
+                    <p className={valueClass}>{beds}</p>
+                  </div>
+                  <div>
+                    <p className={labelClass}>{isArabic ? "الحمامات" : "Bathrooms"}</p>
+                    <p className={valueClass}>{baths}</p>
+                  </div>
+                </div>
+
+                {/* CTAs */}
+                <div className="flex flex-col gap-3">
+                  <a href="#viewing" className={`flex items-center justify-center gap-3 bg-brand-dark text-white py-5 hover:bg-brand-secondary transition-colors ${
+                    isArabic ? "font-alexandria text-sm" : "font-montserrat text-[10px] tracking-[0.2em] uppercase"
+                  }`}>
+                    {isArabic ? "احجز زيارة خاصة" : "Book a Private Viewing"}
+                  </a>
+                  <a href="#details" className={`flex items-center justify-center gap-3 border border-brand-dark/20 text-brand-dark py-4 hover:bg-brand-dark hover:text-white transition-colors ${
+                    isArabic ? "font-alexandria text-sm" : "font-montserrat text-[10px] tracking-[0.2em] uppercase"
+                  }`}>
+                    {isArabic ? "طلب التفاصيل" : "Request Details"}
+                  </a>
+                </div>
+              </div>
             </div>
+          </div>
+        </section>
 
-            {/* Description & Features Below */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 mt-16 lg:mt-24 pt-12 border-t border-brand-dark/8">
-              {/* Description */}
+        {/* 02 — IMAGE GALLERY */}
+        {property.gallery && property.gallery.length > 0 && (
+          <section className="py-20 max-w-7xl mx-auto px-6 md:px-12 lg:px-20 border-b border-brand-dark/5">
+            {renderSectionHeader("Image Gallery", "معرض الصور")}
+            <FullscreenGallery images={property.gallery} title={title} isArabic={isArabic} />
+          </section>
+        )}
+
+        {/* 03 — PROPERTY OVERVIEW & 04 — KEY SPECIFICATIONS */}
+        <section className="py-20 border-b border-brand-dark/5">
+          <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+              
+              {/* Overview */}
               <div className="lg:col-span-7">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-5 h-px bg-brand-gold flex-shrink-0" />
-                  <span className={`text-[9px] tracking-[0.3em] uppercase text-brand-secondary ${
-                    isArabic ? "font-alexandria" : "font-montserrat"
-                  }`}>
-                    {isArabic ? "الوصف" : "About"}
-                  </span>
-                </div>
-                <p className={`text-brand-dark/60 ${
-                  isArabic ? "text-base font-alexandria leading-[2.1]" : "text-sm font-montserrat leading-[1.9]"
+                {renderSectionHeader("About The Residence", "عن المسكن")}
+                <p className={`text-brand-dark/70 ${
+                  isArabic ? "text-base font-alexandria leading-[2.2]" : "text-sm font-montserrat leading-[2]"
                 }`} style={{ whiteSpace: "pre-line" }}>
                   {description}
                 </p>
               </div>
 
-              {/* Features */}
-              <div className="lg:col-span-5">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-5 h-px bg-brand-gold flex-shrink-0" />
-                  <span className={`text-[9px] tracking-[0.3em] uppercase text-brand-secondary ${
-                    isArabic ? "font-alexandria" : "font-montserrat"
-                  }`}>
-                    {isArabic ? "المميزات" : "Features"}
-                  </span>
-                </div>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-y-3 gap-x-6">
-                  {features.map((f, i) => (
-                    <li key={i} className="flex items-start gap-2.5">
-                      <span className="text-brand-gold text-[10px] mt-1 flex-shrink-0">◈</span>
-                      <span className={`text-brand-dark/65 ${
-                        isArabic ? "text-sm font-alexandria" : "text-xs font-montserrat"
-                      }`}>
-                        {f}
-                      </span>
-                    </li>
+              {/* Specs */}
+              <div className="lg:col-span-5 bg-white p-8 border border-brand-dark/10">
+                <h3 className={`text-xl mb-8 border-b border-brand-dark/10 pb-4 ${isArabic ? "font-alexandria" : "font-cormorant font-medium"}`}>
+                  {isArabic ? "المواصفات الرئيسية" : "Key Specifications"}
+                </h3>
+                <div className="space-y-4">
+                  {[
+                    { label: isArabic ? "نوع العقار" : "Property Type", value: type },
+                    { label: isArabic ? "المساحة" : "Area", value: area },
+                    { label: isArabic ? "غرف النوم" : "Bedrooms", value: beds },
+                    { label: isArabic ? "الحمامات" : "Bathrooms", value: baths },
+                    { label: isArabic ? "المواقف" : "Parking", value: parking },
+                    { label: isArabic ? "الطوابق" : "Floors", value: floors },
+                    { label: isArabic ? "سنة التسليم" : "Completion", value: completion },
+                    { label: isArabic ? "الموقع" : "Location", value: location }
+                  ].map((spec, i) => (
+                    <div key={i} className="flex justify-between items-center border-b border-brand-dark/5 pb-3">
+                      <span className={labelClass}>{spec.label}</span>
+                      <span className={valueClass}>{spec.value}</span>
+                    </div>
                   ))}
-                </ul>
+                </div>
               </div>
-            </div>
 
+            </div>
           </div>
         </section>
 
-        <PropertyDeepDive isArabic={isArabic} />
-        <ContactSection />
+        {/* 05 — FLOOR PLANS */}
+        {property.floorPlans && property.floorPlans.length > 0 && (
+          <section className="py-20 bg-brand-offwhite border-b border-brand-dark/5">
+            <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+              {renderSectionHeader("Floor Plans", "المخططات الطابقية")}
+              <FloorPlanViewer floorPlans={property.floorPlans} isArabic={isArabic} />
+            </div>
+          </section>
+        )}
+
+        {/* 06 — ARCHITECTURAL DETAILS */}
+        {property.architecture && (
+          <section className="py-24 border-b border-brand-dark/5">
+            <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+              {renderSectionHeader("Architectural Details", "التفاصيل المعمارية")}
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-24">
+                {[
+                  { key: 'form', nameEn: 'Form', nameAr: 'التصميم' },
+                  { key: 'material', nameEn: 'Material', nameAr: 'المواد' },
+                  { key: 'light', nameEn: 'Light', nameAr: 'الضوء' },
+                  { key: 'space', nameEn: 'Space', nameAr: 'المساحة' }
+                ].map((item, i) => property.architecture[`${item.key}En`] && (
+                  <div key={i} className="flex flex-col">
+                    <h3 className={`text-2xl mb-4 text-brand-dark ${isArabic ? "font-alexandria" : "font-cormorant"}`}>
+                      {isArabic ? item.nameAr : item.nameEn}
+                    </h3>
+                    <div className="w-8 h-[1px] bg-brand-gold mb-6" />
+                    <p className={`text-brand-dark/60 leading-relaxed ${isArabic ? "font-alexandria text-sm" : "font-montserrat text-sm"}`}>
+                      {isArabic ? property.architecture[`${item.key}Ar`] : property.architecture[`${item.key}En`]}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* 07 — INTERIOR / LIFESTYLE */}
+        {property.lifestyle && property.lifestyle.length > 0 && (
+          <section className="py-24 bg-white border-b border-brand-dark/5">
+            <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+              {renderSectionHeader("Interior & Lifestyle", "الداخلي وأسلوب الحياة")}
+              
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                {property.lifestyle.map((item, idx) => (
+                  <div key={idx} className="group">
+                    <div className="relative aspect-[4/5] w-full overflow-hidden mb-6 bg-brand-offwhite">
+                      <Image 
+                        src={item.image} 
+                        alt={isArabic ? item.titleAr : item.titleEn} 
+                        fill 
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
+                    <h4 className={`text-lg mb-3 text-brand-dark ${isArabic ? "font-alexandria font-medium" : "font-cormorant"}`}>
+                      {isArabic ? item.titleAr : item.titleEn}
+                    </h4>
+                    <p className={`text-brand-dark/60 ${isArabic ? "font-alexandria text-xs leading-[1.8]" : "font-montserrat text-xs leading-[1.8]"}`}>
+                      {isArabic ? item.descriptionAr : item.descriptionEn}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* 08 — AMENITIES / FEATURES */}
+        {features && features.length > 0 && (
+          <section className="py-20 border-b border-brand-dark/5">
+            <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+              {renderSectionHeader("Features & Amenities", "المميزات والمرافق")}
+              
+              <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-12">
+                {features.map((f, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="text-brand-gold mt-1 text-[10px]">◈</span>
+                    <span className={`text-brand-dark/70 ${isArabic ? "text-sm font-alexandria leading-[1.6]" : "text-xs font-montserrat leading-[1.6]"}`}>
+                      {f}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {/* 09 — LOCATION */}
+        {property.locationInfo && (
+          <section className="py-20 border-b border-brand-dark/5 bg-white">
+            <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+              {renderSectionHeader("Location", "الموقع")}
+              
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <div className="lg:col-span-5">
+                  <h3 className={`text-3xl mb-4 text-brand-dark ${isArabic ? "font-alexandria" : "font-cormorant font-light"}`}>
+                    {isArabic ? property.locationInfo.districtAr : property.locationInfo.districtEn}
+                  </h3>
+                  <p className={`text-brand-secondary/60 mb-8 ${isArabic ? "font-alexandria text-[10px]" : "font-montserrat text-[9px] tracking-[0.2em] uppercase"}`}>
+                    {property.project || title}
+                  </p>
+                  <p className={`text-brand-dark/70 mb-10 ${isArabic ? "font-alexandria text-sm leading-[2]" : "font-montserrat text-sm leading-[1.8]"}`}>
+                    {isArabic ? property.locationInfo.contextAr : property.locationInfo.contextEn}
+                  </p>
+
+                  {property.locationInfo.landmarks && (
+                    <div className="space-y-4">
+                      {property.locationInfo.landmarks.map((lm, idx) => (
+                        <div key={idx} className="flex justify-between items-center border-b border-brand-dark/10 pb-3">
+                          <span className={`text-brand-dark ${isArabic ? "font-alexandria text-sm" : "font-montserrat text-sm"}`}>
+                            {isArabic ? lm.nameAr : lm.nameEn}
+                          </span>
+                          <span className={`text-brand-gold ${isArabic ? "font-alexandria text-xs" : "font-montserrat text-xs tracking-widest uppercase"}`}>
+                            {isArabic ? lm.distanceAr : lm.distanceEn}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                
+                <div className="lg:col-span-7">
+                  <div className="relative aspect-[4/3] w-full border border-brand-dark/10 p-4 bg-brand-offwhite">
+                    <div className="relative w-full h-full">
+                      {/* Concept location visual - using hero image as placeholder */}
+                      <Image 
+                        src={property.heroImage || property.image} 
+                        alt="Location Visual" 
+                        fill 
+                        className="object-cover opacity-80 mix-blend-multiply"
+                      />
+                      <div className="absolute inset-0 bg-brand-dark/10"></div>
+                      {/* Decorative marker */}
+                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-brand-gold/80 rounded-full flex items-center justify-center border-2 border-white shadow-lg shadow-black/20">
+                        <div className="w-2 h-2 bg-brand-dark rounded-full" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* 10 — AVAILABILITY & 11 — PRICE / PAYMENT INFO */}
+        <section id="details" className="py-24 border-b border-brand-dark/5">
+          <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+            {renderSectionHeader("Availability & Pricing", "التوفر والأسعار")}
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+              
+              {/* Availability Table */}
+              <div>
+                <h3 className={`text-2xl mb-8 text-brand-dark ${isArabic ? "font-alexandria" : "font-cormorant font-light"}`}>
+                  {isArabic ? "معلومات الوحدة" : "Unit Information"}
+                </h3>
+                
+                {property.availability ? (
+                  <div className="border border-brand-dark/10 bg-white">
+                    {[
+                      { label: isArabic ? "الوحدة" : "Unit", value: isArabic ? property.availability.unitAr : property.availability.unit },
+                      { label: isArabic ? "النوع" : "Type", value: isArabic ? property.availability.typeAr : property.availability.type },
+                      { label: isArabic ? "المساحة" : "Area", value: isArabic ? property.availability.areaAr : property.availability.area },
+                      { label: isArabic ? "غرف النوم" : "Bedrooms", value: isArabic ? property.availability.bedroomsAr : property.availability.bedrooms },
+                      { label: isArabic ? "السعر" : "Price", value: isArabic ? property.availability.priceAr : property.availability.price },
+                      { label: isArabic ? "الحالة" : "Status", value: isArabic ? property.availability.statusAr : property.availability.status, isStatus: true },
+                    ].map((row, idx) => (
+                      <div key={idx} className="flex justify-between items-center p-4 border-b border-brand-dark/5 last:border-0">
+                        <span className={labelClass}>{row.label}</span>
+                        {row.isStatus ? (
+                          <span className={`px-2 py-1 text-[9px] uppercase tracking-widest border ${
+                            row.value.toLowerCase() === "available" || row.value === "متاح" 
+                              ? "border-green-400 text-green-500" 
+                              : "border-brand-gold text-brand-gold"
+                          }`}>
+                            {row.value}
+                          </span>
+                        ) : (
+                          <span className={valueClass}>{row.value}</span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="p-8 border border-brand-dark/10 text-center bg-white">
+                    <p className={`text-brand-dark/50 ${isArabic ? "font-alexandria text-sm" : "font-montserrat text-xs"}`}>
+                      {isArabic ? "معلومات الوحدة غير متوفرة" : "Unit information not available"}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Payment Plan */}
+              <div>
+                <h3 className={`text-2xl mb-8 text-brand-dark flex justify-between items-end ${isArabic ? "font-alexandria" : "font-cormorant font-light"}`}>
+                  <span>{isArabic ? "خطة الدفع" : "Payment Plan"}</span>
+                  <span className={`text-brand-secondary/60 ${isArabic ? "font-alexandria text-[10px]" : "font-montserrat text-[9px] tracking-widest uppercase"}`}>
+                    {isArabic ? "ابتداءً من" : "Starting from"} {price}
+                  </span>
+                </h3>
+
+                {property.paymentPlan && property.paymentPlan.length > 0 ? (
+                  <div className="space-y-4">
+                    {property.paymentPlan.map((plan, idx) => (
+                      <div key={idx} className="flex items-center gap-6 p-6 border border-brand-dark/10 bg-white">
+                        <div className={`text-3xl text-brand-gold w-16 text-center ${isArabic ? "font-alexandria font-light" : "font-cormorant"}`}>
+                          {plan.percent}
+                        </div>
+                        <div className="flex-1 border-l border-brand-dark/10 pl-6 rtl:border-l-0 rtl:border-r rtl:pl-0 rtl:pr-6">
+                          <h4 className={`text-brand-dark mb-1 ${isArabic ? "font-alexandria text-sm font-medium" : "font-montserrat text-xs tracking-widest uppercase"}`}>
+                            {isArabic ? plan.titleAr : plan.titleEn}
+                          </h4>
+                          <p className={`text-brand-dark/50 ${isArabic ? "font-alexandria text-xs" : "font-montserrat text-[10px] tracking-wide"}`}>
+                            {isArabic ? plan.descAr : plan.descEn}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                    <div className="mt-6">
+                      <span className={`block text-center text-brand-dark/40 ${isArabic ? "font-alexandria text-[10px]" : "font-montserrat text-[9px] tracking-widest uppercase"}`}>
+                        {isArabic ? "* بيانات توضيحية. تواصل معنا لمعرفة التفاصيل الدقيقة." : "* Concept data. Request full details."}
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                   <div className="p-8 border border-brand-dark/10 text-center bg-white">
+                    <p className={`text-brand-dark/50 ${isArabic ? "font-alexandria text-sm" : "font-montserrat text-xs"}`}>
+                      {isArabic ? "خطة الدفع غير متوفرة" : "Payment plan not available"}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        {/* 12 — CONTACT / PRIVATE VIEWING */}
+        <section id="viewing" className="py-24 border-b border-brand-dark/5">
+          <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+            <PropertyContactForm propertyName={`${property.project || title} — ${property.availability?.unit || ''}`} isArabic={isArabic} />
+          </div>
+        </section>
+
+        {/* 14 — RELATED RESIDENCES */}
+        <RelatedResidences currentSlug={slug} properties={properties} isArabic={isArabic} />
+
         <Footer />
       </main>
-      <WhatsAppButton message={isArabic ? `مرحباً، أنا مهتم بمشروع ${title} وأرغب في معرفة المزيد عن الأسعار وخطط الدفع.` : `Hi, I'm interested in ${title} and would like to know more about availability and payment plans.`} />
+      
+      {/* 13 — WHATSAPP */}
+      <WhatsAppButton message={
+        isArabic 
+          ? `مرحباً، أنا مهتم بعقار ${property.project || title} — وحدة ${property.availability?.unitAr || ''}. أرغب في معرفة المزيد عن التوفر وخطط الدفع.` 
+          : `Hi, I'm interested in ${property.project || title} — Unit ${property.availability?.unit || ''}. I would like to know more about availability and payment plans.`
+      } />
     </>
   );
 }

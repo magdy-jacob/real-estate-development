@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { inertia, motion, useInView } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { aboutContent } from "@/data/content";
 
@@ -58,7 +58,7 @@ export default function AboutSection() {
                   ? "text-3xl md:text-4xl lg:text-5xl font-alexandria font-medium"
                   : "text-4xl md:text-5xl lg:text-[3.5rem] font-cormorant font-light tracking-tight"
               }`}
-              style={{ whiteSpace: "pre-line" }}
+              style={{ whiteSpace: "pre-line", ...(isArabic && { lineHeight: "inherit" }) }}
             >
               {isArabic ? c.headline.ar : c.headline.en}
             </h2>

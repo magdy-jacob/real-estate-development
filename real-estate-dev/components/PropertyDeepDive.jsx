@@ -129,7 +129,7 @@ export default function PropertyDeepDive({ project, isArabic }) {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
               {project.floorPlans.map((plan, idx) => (
                 <div key={idx} className="group flex flex-col md:flex-row gap-8 items-center bg-white p-6 border border-brand-dark/5 hover:border-brand-gold/30 transition-colors">
-                  <div className="relative w-full md:w-1/2 aspect-[4/3] bg-brand-dark/5 overflow-hidden">
+                  <div className="relative w-full md:w-1/2 aspect-[1/1] bg-brand-dark/5 overflow-hidden">
                     {plan.image && (
                       <Image src={plan.image} alt={isArabic ? plan.titleAr : plan.titleEn} fill className="object-contain p-4 opacity-80 mix-blend-multiply group-hover:scale-105 transition-transform duration-700" />
                     )}
@@ -160,11 +160,11 @@ export default function PropertyDeepDive({ project, isArabic }) {
                       <button className="w-full py-3 bg-brand-dark text-brand-offwhite hover:bg-brand-secondary transition-colors">
                         {isArabic ? "عرض المخطط" : "View Floor Plan"}
                       </button>
-                      <div className="flex gap-2">
-                        <button className="w-1/2 py-3 border border-brand-dark/20 text-brand-dark hover:bg-brand-dark/5 transition-colors">
+                      <div className="flex flex-col gap-2">
+                        <button className="w-full py-3 px-4 border border-brand-dark/20 text-brand-dark hover:bg-brand-dark/5 transition-colors">
                           {isArabic ? "تحميل المخطط" : "Download"}
                         </button>
-                        <a href="#viewing" className="flex items-center justify-center w-1/2 py-3 border border-brand-dark/20 text-brand-dark hover:bg-brand-dark/5 transition-colors">
+                        <a href="#viewing" className="flex items-center justify-center w-full py-3 px-4 border border-brand-dark/20 text-brand-dark hover:bg-brand-dark/5 transition-colors">
                           {isArabic ? "طلب تفاصيل" : "Request Details"}
                         </a>
                       </div>

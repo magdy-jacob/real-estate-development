@@ -70,10 +70,11 @@ export default function ContactSection() {
 
             <h2
               id="contact-heading"
-              className={`text-brand-offwhite leading-tight mb-6 ${
+              style={{ lineHeight: "inherit" }}
+              className={`text-brand-offwhite mb-6 ${
                 isArabic
-                  ? "text-4xl md:text-5xl font-alexandria font-medium"
-                  : "text-4xl md:text-5xl font-cormorant font-light"
+                  ? "text-4xl md:text-5xl font-alexandria font-medium "
+                  : "text-4xl md:text-5xl font-cormorant font-light leading-tight"
               }`}
             >
               {t(c.headline)}
