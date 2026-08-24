@@ -19,6 +19,10 @@ export const projects = [
     statusEn: "Now Selling",
     statusAr: "متاح للبيع",
     heroImage: "/images/projects/verdant-residence/hero.jpg",
+    turntable: {
+      path: "/videos/property-turntables/frames/verdant-residence/",
+      manifest: "/videos/property-turntables/frames/verdant-residence/manifest.json"
+    },
     shortDescriptionEn: "A singular residential composition set within a quiet corner of north Riyadh.",
     shortDescriptionAr: "تكوين سكني فريد يقع في ركن هادئ من شمال الرياض.",
 
@@ -113,6 +117,10 @@ export const projects = [
     statusEn: "Under Construction",
     statusAr: "قيد الإنشاء",
     heroImage: "/images/properties/palm-courtyard.jpg",
+    turntable: {
+      path: "/videos/property-turntables/frames/palm-courtyard/",
+      manifest: "/videos/property-turntables/frames/palm-courtyard/manifest.json"
+    },
     shortDescriptionEn: "An expansive residence conceived around a private landscaped courtyard.",
     shortDescriptionAr: "منزل فسيح صُمِّم حول فناء خاص مزروع بالنباتات.",
     
@@ -195,6 +203,10 @@ export const projects = [
     statusEn: "Planning Phase",
     statusAr: "قيد التخطيط",
     heroImage: "/images/properties/wadi-residence.jpg",
+    turntable: {
+      path: "/videos/property-turntables/frames/wadi-residence/",
+      manifest: "/videos/property-turntables/frames/wadi-residence/manifest.json"
+    },
     shortDescriptionEn: "A considered family home set against the natural landscape of south Riyadh.",
     shortDescriptionAr: "منزل عائلي متأنٍّ يقع في أحضان الطبيعة جنوب الرياض.",
     

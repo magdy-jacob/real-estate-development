@@ -106,9 +106,9 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-brand-offwhite/7 pt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-          <p className={`text-brand-offwhite/20 ${isArabic ? "text-xs font-alexandria" : "text-[10px] font-montserrat tracking-[0.08em]"}`}>
+          <Link href="https://magdyPortfolio.netlify.app/" className={`text-brand-offwhite/20 ${isArabic ? "text-xs font-alexandria" : "text-[10px] font-montserrat tracking-[0.08em]"}`}>
             {t(siteConfig.copyright)}
-          </p>
+          </Link>
           <Link
             href="/privacy"
             className={`text-brand-offwhite/20 hover:text-brand-offwhite/40 transition-colors duration-300 ${

@@ -38,16 +38,14 @@ execFile(ffmpeg, args, (error, stdout, stderr) => {
     process.exit(1);
   }
 
-  // Count the extracted frames
   const files = fs.readdirSync(outputDir).filter(f => f.endsWith(".webp"));
   const frameCount = files.length;
 
   console.log(`Successfully extracted ${frameCount} frames.`);
 
-  // Write manifest.json
   const manifest = {
     frameCount: frameCount,
-    fps: 24, // Assuming 24fps base
+    fps: 24, 
     width: 1280,
     height: 720,
     duration: frameCount / 24

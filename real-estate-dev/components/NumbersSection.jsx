@@ -25,7 +25,7 @@ export default function NumbersSection() {
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.6 }} 
           className="flex items-center gap-3 mb-14"
         >
           <div className="w-6 h-px bg-brand-gold flex-shrink-0" />
