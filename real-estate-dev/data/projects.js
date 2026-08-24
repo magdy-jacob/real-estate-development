@@ -18,7 +18,7 @@ export const projects = [
     startingPriceAr: "٧٩٠٬٠٠٠ ر.س",
     statusEn: "Now Selling",
     statusAr: "متاح للبيع",
-    heroImage: "/images/properties/verdant-residence.jpg",
+    heroImage: "/images/projects/verdant-residence/hero.jpg",
     shortDescriptionEn: "A singular residential composition set within a quiet corner of north Riyadh.",
     shortDescriptionAr: "تكوين سكني فريد يقع في ركن هادئ من شمال الرياض.",
 
@@ -39,30 +39,30 @@ export const projects = [
       { id: "space", titleEn: "Space", titleAr: "المساحة", descEn: "Volumes designed for calm, connected living.", descAr: "أحجام مصممة لحياة هادئة ومتصلة." }
     ],
 
-    architectureImage: "/images/properties/verdant-residence.jpg",
+    architectureImage: "/images/projects/verdant-residence/architecture.jpg",
 
     // Gallery (Categorized)
     gallery: {
-      exterior: ["/images/properties/verdant-residence.jpg", "/images/property-exterior.jpg"],
-      interior: ["/images/property-interior-1.jpg", "/images/property-interior-2.jpg"],
-      landscape: ["/images/properties/verdant-residence.jpg"],
-      details: ["/images/property-interior-1.jpg"],
-      lifestyle: ["/images/property-interior-2.jpg"],
-      night: ["/images/properties/verdant-residence.jpg"],
+      exterior: ["/images/projects/verdant-residence/gallery-exterior-1.jpg"],
+      interior: ["/images/projects/verdant-residence/gallery-interior-1.jpg", "/images/projects/verdant-residence/gallery-interior-2.jpg"],
+      landscape: ["/images/projects/verdant-residence/gallery-landscape-1.jpg"],
+      details: ["/images/projects/verdant-residence/gallery-details-1.jpg"],
+      lifestyle: ["/images/projects/verdant-residence/gallery-interior-2.jpg"],
+      night: ["/images/projects/verdant-residence/gallery-night-1.jpg"],
     },
 
     // Amenities
     amenities: [
-      { id: "pool", titleEn: "Swimming Pool", titleAr: "مسبح", descEn: "Private temperature-controlled pools.", descAr: "مسابح خاصة يمكن التحكم بدرجة حرارتها.", image: "/images/properties/verdant-residence.jpg" },
-      { id: "clubhouse", titleEn: "Clubhouse", titleAr: "نادي", descEn: "Exclusive resident clubhouse.", descAr: "نادي حصري للمقيمين.", image: "/images/property-interior-1.jpg" },
-      { id: "gardens", titleEn: "Landscaped Gardens", titleAr: "حدائق منسقة", descEn: "Lush greenery throughout the property.", descAr: "مساحات خضراء وفيرة في جميع أنحاء العقار.", image: "/images/property-exterior.jpg" },
-      { id: "fitness", titleEn: "Fitness Area", titleAr: "منطقة لياقة", descEn: "State-of-the-art gym facilities.", descAr: "مرافق رياضية حديثة.", image: "/images/property-interior-2.jpg" },
-      { id: "lounge", titleEn: "Lounge", titleAr: "صالة", descEn: "Relaxing resident lounge.", descAr: "صالة استرخاء للمقيمين.", image: "/images/property-interior-1.jpg" },
-      { id: "security", titleEn: "Security", titleAr: "أمن", descEn: "24/7 advanced security.", descAr: "أمن متقدم على مدار الساعة.", image: "/images/property-exterior.jpg" },
+      { id: "pool", titleEn: "Swimming Pool", titleAr: "مسبح", descEn: "Private temperature-controlled pools.", descAr: "مسابح خاصة يمكن التحكم بدرجة حرارتها.", image: "/images/projects/verdant-residence/amenity-pool.jpg" },
+      { id: "clubhouse", titleEn: "Clubhouse", titleAr: "نادي", descEn: "Exclusive resident clubhouse.", descAr: "نادي حصري للمقيمين.", image: "/images/projects/verdant-residence/amenity-clubhouse.jpg" },
+      { id: "gardens", titleEn: "Landscaped Gardens", titleAr: "حدائق منسقة", descEn: "Lush greenery throughout the property.", descAr: "مساحات خضراء وفيرة في جميع أنحاء العقار.", image: "/images/projects/verdant-residence/amenity-gardens.jpg" },
+      { id: "fitness", titleEn: "Fitness Area", titleAr: "منطقة لياقة", descEn: "State-of-the-art gym facilities.", descAr: "مرافق رياضية حديثة.", image: "/images/projects/verdant-residence/amenity-fitness.jpg" },
+      { id: "lounge", titleEn: "Lounge", titleAr: "صالة", descEn: "Relaxing resident lounge.", descAr: "صالة استرخاء للمقيمين.", image: "/images/projects/verdant-residence/amenity-lounge.jpg" },
+      { id: "security", titleEn: "Security", titleAr: "أمن", descEn: "24/7 advanced security.", descAr: "أمن متقدم على مدار الساعة.", image: "/images/projects/verdant-residence/amenity-security.jpg" },
     ],
 
     // Masterplan (Demo Data)
-    masterplanImage: "/images/properties/verdant-residence.jpg",
+    masterplanImage: "/images/projects/verdant-residence/masterplan.jpg",
     masterplanHotspots: [
       { id: "zone-a", x: 30, y: 40, nameEn: "Zone A - Villas", nameAr: "المنطقة أ - فلل", typeEn: "Villa", typeAr: "فيلا", areaEn: "320 m²", areaAr: "٣٢٠ م²", priceEn: "SAR 1.2M", priceAr: "١.٢ مليون ر.س", statusEn: "Available", statusAr: "متاح" },
       { id: "zone-b", x: 70, y: 60, nameEn: "Zone B - Amenities", nameAr: "المنطقة ب - مرافق", typeEn: "Clubhouse", typeAr: "نادي", areaEn: "-", areaAr: "-", priceEn: "-", priceAr: "-", statusEn: "Built", statusAr: "مكتمل" }
@@ -70,8 +70,8 @@ export const projects = [
 
     // Floor Plans (Demo Data)
     floorPlans: [
-      { id: "ground", titleEn: "Ground Floor", titleAr: "الطابق الأرضي", areaEn: "150 m²", areaAr: "١٥٠ م²", beds: 1, baths: 2, parking: 2, image: "/images/properties/verdant-residence.jpg" },
-      { id: "first", titleEn: "First Floor", titleAr: "الطابق الأول", areaEn: "170 m²", areaAr: "١٧٠ م²", beds: 3, baths: 3, parking: 0, image: "/images/property-interior-1.jpg" },
+      { id: "ground", titleEn: "Ground Floor", titleAr: "الطابق الأرضي", areaEn: "150 m²", areaAr: "١٥٠ م²", beds: 1, baths: 2, parking: 2, image: "/images/projects/verdant-residence/floorplan-ground.jpg" },
+      { id: "first", titleEn: "First Floor", titleAr: "الطابق الأول", areaEn: "170 m²", areaAr: "١٧٠ م²", beds: 3, baths: 3, parking: 0, image: "/images/projects/verdant-residence/floorplan-first.jpg" },
     ],
 
     // Units Demo Data
@@ -91,7 +91,7 @@ export const projects = [
 
     // Location
     location: {
-      mapImage: "/images/properties/verdant-residence.jpg",
+      mapImage: "/images/projects/verdant-residence/location-map.jpg",
       districtsEn: ["KAFD", "King Khalid International Airport", "Diplomatic Quarter"],
       districtsAr: ["مركز الملك عبدالله المالي", "مطار الملك خالد الدولي", "حي السفارات"],
       distances: [
