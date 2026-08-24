@@ -158,6 +158,55 @@ export const aboutContent = {
   ],
 };
 
+export const aboutStory = {
+  videoFrames: "/videos/about-frames/",
+  manifest: "/videos/about-frames/manifest.json",
+  stages: [
+    {
+      key: "imagine",
+      titleEn: "WE IMAGINE.",
+      titleAr: "نحن نتخيل",
+      textEn: "Every development begins with a point of view.",
+      textAr: "كل مشروع يبدأ برؤية واضحة."
+    },
+    {
+      key: "understand",
+      titleEn: "WE UNDERSTAND.",
+      titleAr: "نحن نفهم",
+      textEn: "We study the land, light, context and the way people live.",
+      textAr: "ندرس الأرض، الضوء، السياق وطريقة عيش الناس."
+    },
+    {
+      key: "develop",
+      titleEn: "WE DEVELOP.",
+      titleAr: "نحن نطوّر",
+      textEn: "Ideas become structure, proportion and place.",
+      textAr: "الأفكار تتحول إلى هيكل، نسب ومكان."
+    },
+    {
+      key: "craft",
+      titleEn: "WE CRAFT.",
+      titleAr: "نحن نصنع",
+      textEn: "Every material has a purpose.",
+      textAr: "كل مادة لها غرض."
+    },
+    {
+      key: "complete",
+      titleEn: "WE COMPLETE.",
+      titleAr: "نحن نُكمل",
+      textEn: "Architecture becomes life when it meets nature.",
+      textAr: "العمارة تدب فيها الحياة عندما تلتقي بالطبيعة."
+    },
+    {
+      key: "deliver",
+      titleEn: "WE DELIVER.",
+      titleAr: "نحن نُسلّم",
+      textEn: "Spaces designed for the years ahead.",
+      textAr: "مساحات صُممت للسنوات القادمة."
+    }
+  ]
+};
+
 // =============================================================================
 // NUMBERS SECTION
 // =============================================================================
