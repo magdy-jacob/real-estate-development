@@ -26,7 +26,7 @@ export default function ProjectCard({ project }) {
 
   return (
     <Link
-      href={`/projects/${project.slug}`}
+      href={`/developments/${project.slug}`}
       className="group block"
       aria-label={`${isArabic ? "عرض" : "View"} ${title}`}
     >

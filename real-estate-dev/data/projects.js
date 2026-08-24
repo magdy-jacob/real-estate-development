@@ -12,13 +12,15 @@ export const projects = [
     nameAr: "مقر فيردانت",
     locationEn: "Riyadh, Saudi Arabia",
     locationAr: "الرياض، المملكة العربية السعودية",
-    typeEn: "Contemporary Residential Community",
-    typeAr: "مجتمع سكني معاصر",
+    typeEn: "Contemporary Residential Villa / Residential Development",
+    typeAr: "فيلا سكنية معاصرة / تطوير سكني",
     startingPrice: "SAR 790,000",
     startingPriceAr: "٧٩٠٬٠٠٠ ر.س",
     statusEn: "Now Selling",
     statusAr: "متاح للبيع",
-    heroImage: "/images/properties/verdant-residence.jpg", // Placeholder
+    heroImage: "/images/properties/verdant-residence.jpg",
+    shortDescriptionEn: "A singular residential composition set within a quiet corner of north Riyadh.",
+    shortDescriptionAr: "تكوين سكني فريد يقع في ركن هادئ من شمال الرياض.",
 
     // Story
     visionEn: "A singular residential composition set within a quiet corner of north Riyadh. The Verdant Residence balances contemporary form with warm materiality, creating a sanctuary that feels deeply connected to its environment yet entirely private.",
@@ -30,56 +32,105 @@ export const projects = [
     experienceEn: "Living here is a quiet revelation. It is an experience of effortless luxury where meticulous craftsmanship meets modern ease. From the private garden terraces to the smart climate infrastructure, every detail is engineered for the way you live.",
     experienceAr: "العيش هنا هو اكتشاف هادئ. إنها تجربة من الفخامة العفوية حيث تلتقي الحرفية الدقيقة بالراحة الحديثة. من شرفات الحدائق الخاصة إلى البنية التحتية الذكية للمناخ، تم هندسة كل تفصيل ليتناسب مع طريقة عيشك.",
 
+    architectureImage: "/images/properties/verdant-residence.jpg",
+
     // Gallery (Categorized)
     gallery: {
       exterior: ["/images/properties/verdant-residence.jpg", "/images/property-exterior.jpg"],
       interior: ["/images/property-interior-1.jpg", "/images/property-interior-2.jpg"],
       landscape: ["/images/properties/verdant-residence.jpg"],
       details: ["/images/property-interior-1.jpg"],
+      lifestyle: ["/images/property-interior-2.jpg"],
+      night: ["/images/properties/verdant-residence.jpg"],
     },
+
+    // Amenities
+    amenities: [
+      { id: "pool", titleEn: "Swimming Pool", titleAr: "مسبح", descEn: "Private temperature-controlled pools.", descAr: "مسابح خاصة يمكن التحكم بدرجة حرارتها.", image: "/images/properties/verdant-residence.jpg" },
+      { id: "clubhouse", titleEn: "Clubhouse", titleAr: "نادي", descEn: "Exclusive resident clubhouse.", descAr: "نادي حصري للمقيمين.", image: "/images/property-interior-1.jpg" },
+      { id: "gardens", titleEn: "Landscaped Gardens", titleAr: "حدائق منسقة", descEn: "Lush greenery throughout the property.", descAr: "مساحات خضراء وفيرة في جميع أنحاء العقار.", image: "/images/property-exterior.jpg" },
+      { id: "fitness", titleEn: "Fitness Area", titleAr: "منطقة لياقة", descEn: "State-of-the-art gym facilities.", descAr: "مرافق رياضية حديثة.", image: "/images/property-interior-2.jpg" },
+      { id: "lounge", titleEn: "Lounge", titleAr: "صالة", descEn: "Relaxing resident lounge.", descAr: "صالة استرخاء للمقيمين.", image: "/images/property-interior-1.jpg" },
+      { id: "security", titleEn: "Security", titleAr: "أمن", descEn: "24/7 advanced security.", descAr: "أمن متقدم على مدار الساعة.", image: "/images/property-exterior.jpg" },
+    ],
+
+    // Masterplan (Demo Data)
+    masterplanImage: "/images/properties/verdant-residence.jpg",
+    masterplanHotspots: [
+      { id: "zone-a", x: 30, y: 40, nameEn: "Zone A - Villas", nameAr: "المنطقة أ - فلل", typeEn: "Villa", typeAr: "فيلا", areaEn: "320 m²", areaAr: "٣٢٠ م²", priceEn: "SAR 1.2M", priceAr: "١.٢ مليون ر.س", statusEn: "Available", statusAr: "متاح" },
+      { id: "zone-b", x: 70, y: 60, nameEn: "Zone B - Amenities", nameAr: "المنطقة ب - مرافق", typeEn: "Clubhouse", typeAr: "نادي", areaEn: "-", areaAr: "-", priceEn: "-", priceAr: "-", statusEn: "Built", statusAr: "مكتمل" }
+    ],
+
+    // Floor Plans (Demo Data)
+    floorPlans: [
+      { id: "ground", titleEn: "Ground Floor", titleAr: "الطابق الأرضي", areaEn: "150 m²", areaAr: "١٥٠ م²", beds: 1, baths: 2, parking: 2, image: "/images/properties/verdant-residence.jpg" },
+      { id: "first", titleEn: "First Floor", titleAr: "الطابق الأول", areaEn: "170 m²", areaAr: "١٧٠ م²", beds: 3, baths: 3, parking: 0, image: "/images/property-interior-1.jpg" },
+    ],
 
     // Units Demo Data
     units: [
-      { id: "V-01", typeEn: "Villa", typeAr: "فيلا", areaEn: "320 m²", areaAr: "٣٢٠ م²", beds: 4, priceEn: "SAR 1.2M", priceAr: "١.٢ مليون ر.س", statusEn: "Available", statusAr: "متاح" },
-      { id: "V-02", typeEn: "Villa", typeAr: "فيلا", areaEn: "340 m²", areaAr: "٣٤٠ م²", beds: 4, priceEn: "SAR 1.4M", priceAr: "١.٤ مليون ر.س", statusEn: "Reserved", statusAr: "محجوز" },
-      { id: "V-03", typeEn: "Villa", typeAr: "فيلا", areaEn: "400 m²", areaAr: "٤٠٠ م²", beds: 5, priceEn: "SAR 1.8M", priceAr: "١.٨ مليون ر.س", statusEn: "Available", statusAr: "متاح" },
-      { id: "P-01", typeEn: "Penthouse", typeAr: "بنتهاوس", areaEn: "280 m²", areaAr: "٢٨٠ م²", beds: 3, priceEn: "SAR 950K", priceAr: "٩٥٠ ألف ر.س", statusEn: "Sold", statusAr: "مباع" },
-    ]
+      { id: "V-01", typeEn: "Villa", typeAr: "فيلا", areaEn: "320 m²", areaAr: "٣٢٠ م²", beds: 4, baths: 4, priceEn: "SAR 1.2M", priceAr: "١.٢ مليون ر.س", statusEn: "Available", statusAr: "متاح" },
+      { id: "V-02", typeEn: "Villa", typeAr: "فيلا", areaEn: "340 m²", areaAr: "٣٤٠ م²", beds: 4, baths: 4, priceEn: "SAR 1.4M", priceAr: "١.٤ مليون ر.س", statusEn: "Reserved", statusAr: "محجوز" },
+      { id: "V-03", typeEn: "Villa", typeAr: "فيلا", areaEn: "400 m²", areaAr: "٤٠٠ م²", beds: 5, baths: 5, priceEn: "SAR 1.8M", priceAr: "١.٨ مليون ر.س", statusEn: "Available", statusAr: "متاح" },
+      { id: "P-01", typeEn: "Penthouse", typeAr: "بنتهاوس", areaEn: "280 m²", areaAr: "٢٨٠ م²", beds: 3, baths: 3, priceEn: "SAR 950K", priceAr: "٩٥٠ ألف ر.س", statusEn: "Sold", statusAr: "مباع" },
+    ],
+
+    // Payment Plan
+    paymentPlan: [
+      { step: 1, percent: "10%", titleEn: "Reservation", titleAr: "الحجز", descEn: "Upon signing", descAr: "عند التوقيع" },
+      { step: 2, percent: "30%", titleEn: "Construction", titleAr: "الإنشاء", descEn: "During building phase", descAr: "خلال مرحلة البناء" },
+      { step: 3, percent: "60%", titleEn: "Handover", titleAr: "التسليم", descEn: "On completion", descAr: "عند الاكتمال" }
+    ],
+
+    // Location
+    location: {
+      mapImage: "/images/properties/verdant-residence.jpg",
+      districtsEn: ["KAFD", "King Khalid International Airport", "Diplomatic Quarter"],
+      districtsAr: ["مركز الملك عبدالله المالي", "مطار الملك خالد الدولي", "حي السفارات"],
+      distances: [
+        { timeEn: "15 min", timeAr: "١٥ دقيقة", destEn: "KAFD", destAr: "مركز الملك عبدالله المالي" },
+        { timeEn: "20 min", timeAr: "٢٠ دقيقة", destEn: "King Khalid International Airport", destAr: "مطار الملك خالد الدولي" }
+      ]
+    }
   },
   {
-    slug: "al-narjis-residence",
-    nameEn: "Al Narjis Residence",
-    nameAr: "مقر النرجس",
-    locationEn: "Riyadh, Saudi Arabia",
-    locationAr: "الرياض، المملكة العربية السعودية",
+    slug: "the-palm-courtyard",
+    nameEn: "The Palm Courtyard",
+    nameAr: "فناء النخيل",
+    locationEn: "Jeddah, Saudi Arabia",
+    locationAr: "جدة، المملكة العربية السعودية",
     typeEn: "Exclusive Villa Collection",
     typeAr: "مجموعة فلل حصرية",
     startingPrice: "SAR 1,200,000",
     startingPriceAr: "١٬٢٠٠٬٠٠٠ ر.س",
     statusEn: "Under Construction",
     statusAr: "قيد الإنشاء",
-    heroImage: "/images/properties/narjis-residence.jpg",
-    visionEn: "A visionary project located in Al Narjis...",
-    visionAr: "مشروع رائد يقع في النرجس...",
-    gallery: { exterior: ["/images/properties/narjis-residence.jpg"] },
+    heroImage: "/images/properties/palm-courtyard.jpg",
+    shortDescriptionEn: "An expansive residence conceived around a private landscaped courtyard.",
+    shortDescriptionAr: "منزل فسيح صُمِّم حول فناء خاص مزروع بالنباتات.",
+    visionEn: "A visionary project located in Jeddah...",
+    visionAr: "مشروع رائد يقع في جدة...",
+    gallery: { exterior: ["/images/properties/palm-courtyard.jpg"] },
     units: []
   },
   {
-    slug: "coral-residence",
-    nameEn: "Coral Residence",
-    nameAr: "مقر كورال",
-    locationEn: "Jeddah, Saudi Arabia",
-    locationAr: "جدة، المملكة العربية السعودية",
-    typeEn: "Coastal Living",
-    typeAr: "حياة ساحلية",
-    startingPrice: "SAR 1,500,000",
-    startingPriceAr: "١٬٥٠٠٬٠٠٠ ر.س",
+    slug: "the-wadi-residence",
+    nameEn: "The Wadi Residence",
+    nameAr: "منزل الوادي",
+    locationEn: "Riyadh, Saudi Arabia",
+    locationAr: "الرياض، المملكة العربية السعودية",
+    typeEn: "Modern Family Villa",
+    typeAr: "فيلا عائلية حديثة",
+    startingPrice: "SAR 1,280,000",
+    startingPriceAr: "١٬٢٨٠٬٠٠٠ ر.س",
     statusEn: "Planning Phase",
     statusAr: "قيد التخطيط",
-    heroImage: "/images/properties/coral-residence.jpg",
-    visionEn: "Redefining coastal luxury...",
-    visionAr: "إعادة تعريف الفخامة الساحلية...",
-    gallery: { exterior: ["/images/properties/coral-residence.jpg"] },
+    heroImage: "/images/properties/wadi-residence.jpg",
+    shortDescriptionEn: "A considered family home set against the natural landscape of south Riyadh.",
+    shortDescriptionAr: "منزل عائلي متأنٍّ يقع في أحضان الطبيعة جنوب الرياض.",
+    visionEn: "Redefining natural luxury...",
+    visionAr: "إعادة تعريف الفخامة الطبيعية...",
+    gallery: { exterior: ["/images/properties/wadi-residence.jpg"] },
     units: []
   }
 ];

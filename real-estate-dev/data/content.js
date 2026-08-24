@@ -35,7 +35,7 @@ export const siteConfig = {
 
 export const navLinks = [
   { href: "/",             labelEn: "Home",         labelAr: "الرئيسية"   },
-  { href: "/#developments",labelEn: "Developments", labelAr: "المشاريع"     },
+  { href: "/developments",labelEn: "Developments", labelAr: "المشاريع"     },
   { href: "/about",        labelEn: "About",        labelAr: "من نحن"     },
   { href: "/contact",      labelEn: "Contact",      labelAr: "تواصل معنا" },
 ];

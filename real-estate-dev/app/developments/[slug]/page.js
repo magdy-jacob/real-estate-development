@@ -12,6 +12,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { getProjectBySlug } from "@/data/projects";
 import PropertyDeepDive from "@/components/PropertyDeepDive";
 import ContactSection from "@/components/ContactSection";
+import PrivateViewingForm from "@/components/PrivateViewingForm";
 
 import ProjectArchitecture from "@/components/ProjectArchitecture";
 import ProjectGallery from "@/components/ProjectGallery";
@@ -97,12 +98,15 @@ export default function ProjectPage({ params }) {
                 </div>
               </div>
 
-              <div className={`flex flex-col sm:flex-row gap-4 ${isArabic ? "sm:flex-row-reverse" : ""}`}>
+              <div className={`flex flex-col sm:flex-row flex-wrap gap-4 ${isArabic ? "sm:flex-row-reverse" : ""}`}>
                 <a href="#brochure" className={`flex items-center justify-center gap-3 bg-brand-gold text-brand-dark px-8 py-4 hover:bg-white transition-colors duration-300 ${isArabic ? "font-alexandria text-sm" : "font-montserrat text-[11px] tracking-[0.15em] uppercase"}`}>
                   {isArabic ? "طلب الكتيب" : "Request Brochure"}
                 </a>
                 <a href="#units" className={`flex items-center justify-center gap-3 border border-brand-offwhite/30 text-brand-offwhite px-8 py-4 hover:bg-brand-offwhite hover:text-brand-dark transition-colors duration-300 ${isArabic ? "font-alexandria text-sm" : "font-montserrat text-[11px] tracking-[0.15em] uppercase"}`}>
                   {isArabic ? "استكشف الوحدات" : "Explore Residences"}
+                </a>
+                <a href={`https://wa.me/966500000000?text=${encodeURIComponent(isArabic ? `مرحباً، أنا مهتم بمشروع ${name}.` : `Hi, I'm interested in ${name}.`)}`} target="_blank" rel="noreferrer" className={`flex items-center justify-center gap-3 border border-brand-offwhite/30 text-brand-offwhite px-8 py-4 hover:bg-[#25D366] hover:border-[#25D366] hover:text-white transition-colors duration-300 ${isArabic ? "font-alexandria text-sm" : "font-montserrat text-[11px] tracking-[0.15em] uppercase"}`}>
+                  {isArabic ? "واتساب" : "WhatsApp"}
                 </a>
               </div>
             </motion.div>
@@ -137,8 +141,8 @@ export default function ProjectPage({ params }) {
         <ProjectArchitecture project={project} />
         <ProjectGallery gallery={project.gallery} />
 
-        {/* Phase C: SHARED DEEP DIVE SECTIONS (Amenities, Masterplan, Floor Plans, Payment Plan) */}
-        <PropertyDeepDive isArabic={isArabic} />
+        {/* Phase C: SHARED DEEP DIVE SECTIONS (Amenities, Masterplan, Floor Plans, Payment Plan, Location) */}
+        <PropertyDeepDive project={project} isArabic={isArabic} />
         
         {/* Phase C: AVAILABLE UNITS (Interactive Demo) */}
         <section id="units" className="py-24 bg-white border-t border-brand-dark/10">
@@ -192,10 +196,13 @@ export default function ProjectPage({ params }) {
           </div>
         </section>
 
-        {/* Phase C: PRIVATE VIEWING (Contact) */}
+        {/* Phase C: BROCHURE & CONTACT */}
         <div id="brochure">
           <ContactSection />
         </div>
+        
+        {/* Phase C: PRIVATE VIEWING */}
+        <PrivateViewingForm project={project} />
         
         <Footer />
       </main>

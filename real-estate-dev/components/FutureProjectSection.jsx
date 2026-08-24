@@ -215,7 +215,7 @@ export default function FutureProjectSection() {
 
               {/* CTA */}
               <Link
-                href={`/property/${p.slug}`}
+                href={`/developments/${p.slug}`}
                 className={`group inline-flex items-center gap-4 bg-brand-dark text-brand-offwhite px-8 py-4 hover:bg-brand-secondary transition-colors duration-300 ${
                   isArabic ? "flex-row-reverse font-alexandria text-sm" : "font-montserrat text-[10px] tracking-[0.18em] uppercase"
                 }`}
