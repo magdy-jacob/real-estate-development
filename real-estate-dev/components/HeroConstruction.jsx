@@ -7,19 +7,20 @@ import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { useLanguage } from "@/context/LanguageContext";
 import ConstructionOverlay from "./ConstructionOverlay";
 import ProgressBar from "./ProgressBar";
-import { heroContent } from "@/data/content";
 
 /**
- * HeroConstruction v4 - WebP Frame Sequence + Canvas
- *
- * Deterministic frame-perfect scroll scrubbing.
+ * HeroConstruction v5 - WebP Canvas Sequence + MP4 Fallback
  */
 export default function HeroConstruction() {
   const { lang, isArabic } = useLanguage();
   const containerRef     = useRef(null);
   const canvasRef        = useRef(null);
+  const videoRef         = useRef(null);
+
   const [displayProgress, setDisplayProgress] = useState(0);
   const [isVideoReady, setIsVideoReady]       = useState(false);
+  const [loadPercent, setLoadPercent]         = useState(0);
+  const [fallbackToVideo, setFallbackToVideo] = useState(false);
   
   // Refs for logic
   const manifestRef      = useRef(null);
@@ -37,16 +38,35 @@ export default function HeroConstruction() {
   );
 
   /**
-   * 1. Fetch Manifest on Mount
+   * 1. Detect Features & Fetch Manifest on Mount
    */
   useEffect(() => {
+    // Check if Canvas is supported
+    const isCanvasSupported = typeof document !== 'undefined' && document.createElement('canvas').getContext('2d');
+    
+    if (!isCanvasSupported) {
+      setFallbackToVideo(true);
+      return;
+    }
+
     fetch("/videos/frames/manifest.json")
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error("Manifest not found");
+        return res.json();
+      })
       .then((data) => {
         manifestRef.current = data;
         loadFrame(1, true); // load first frame immediately
+        // Preload the initial batch so the loader progresses
+        const initialBatch = Math.min(data.frameCount, typeof window !== "undefined" && window.innerWidth < 768 ? 10 : 25);
+        for(let i = 2; i <= initialBatch; i++) {
+          loadFrame(i);
+        }
       })
-      .catch((err) => console.error("Failed to load frame manifest", err));
+      .catch((err) => {
+        console.error("Failed to load frame manifest, falling back to MP4.", err);
+        setFallbackToVideo(true);
+      });
   }, []);
 
   /**
@@ -66,19 +86,25 @@ export default function HeroConstruction() {
     const img = new window.Image();
     img.src = getFramePath(index);
     
-    // Add a placeholder to prevent duplicate requests
+    // Placeholder to prevent duplicate requests
     imageCache.current.set(index, { loaded: false, img });
 
     img.onload = () => {
       imageCache.current.set(index, { loaded: true, img });
       
-      // If it's the very first frame, draw it immediately to initialize the canvas
+      // Update loading percentage if not yet ready
+      if (!isVideoReady && manifestRef.current) {
+        const targetBatch = typeof window !== "undefined" && window.innerWidth < 768 ? 10 : 25;
+        const loadedCount = Array.from(imageCache.current.values()).filter(v => v.loaded).length;
+        const pct = Math.min(100, Math.round((loadedCount / targetBatch) * 100));
+        setLoadPercent(pct);
+      }
+      
+      // First frame initialization
       if (isFirst && canvasRef.current && manifestRef.current) {
         const ctx = canvasRef.current.getContext("2d");
-        
-        // Handle high DPI
         const dpr = window.devicePixelRatio || 1;
-        const clampedDpr = Math.min(dpr, 1.5); // Cap for mobile performance
+        const clampedDpr = Math.min(dpr, 1.5); // Cap for mobile memory
         
         canvasRef.current.width = manifestRef.current.width * clampedDpr;
         canvasRef.current.height = manifestRef.current.height * clampedDpr;
@@ -89,6 +115,11 @@ export default function HeroConstruction() {
         lastDrawnFrame.current = index;
       }
     };
+    
+    img.onerror = () => {
+      // If a frame fails (e.g. 404), gracefully ignore or fallback
+      imageCache.current.set(index, { loaded: false, img: null });
+    };
   };
 
   /**
@@ -98,8 +129,8 @@ export default function HeroConstruction() {
     if (!manifestRef.current) return;
     const { frameCount } = manifestRef.current;
     
-    // Load +-30 frames around current position
-    const windowSize = 30;
+    // Dynamic window based on device width to save memory on mobile
+    const windowSize = typeof window !== "undefined" && window.innerWidth < 768 ? 10 : 25;
     const start = Math.max(1, currentIndex - windowSize);
     const end = Math.min(frameCount, currentIndex + windowSize);
 
@@ -111,7 +142,37 @@ export default function HeroConstruction() {
   };
 
   /**
-   * 5. Read raw scroll progress
+   * 5. Fallback Video initialization
+   */
+  useEffect(() => {
+    if (!fallbackToVideo) return;
+    const video = videoRef.current;
+    if (!video) return;
+
+    const handleCanPlay = () => setIsVideoReady(true);
+    if (video.readyState >= 3) setIsVideoReady(true);
+
+    const stop = () => { if (!video.paused) video.pause(); };
+    const init = () => { video.pause(); };
+
+    video.addEventListener("canplay", handleCanPlay);
+    video.addEventListener("canplaythrough", handleCanPlay);
+    video.addEventListener("play", stop);
+    video.addEventListener("loadedmetadata", init);
+    
+    video.pause();
+    if (video.readyState === 0) video.load();
+
+    return () => {
+      video.removeEventListener("canplay", handleCanPlay);
+      video.removeEventListener("canplaythrough", handleCanPlay);
+      video.removeEventListener("play", stop);
+      video.removeEventListener("loadedmetadata", init);
+    };
+  }, [fallbackToVideo]);
+
+  /**
+   * 6. Read raw scroll progress
    */
   const handleProgress = useCallback((rawProgress) => {
     targetProgress.current = rawProgress;
@@ -129,37 +190,43 @@ export default function HeroConstruction() {
   });
 
   /**
-   * 6. Render Loop (rAF)
+   * 7. Render Loop (rAF) for both Canvas and Video
    */
   useEffect(() => {
     if (prefersReducedMotion.current) return;
 
     const renderLoop = () => {
-      if (manifestRef.current && canvasRef.current) {
-        const delta = targetProgress.current - displayProgRef.current;
-        displayProgRef.current += delta * 0.25;
+      const delta = targetProgress.current - displayProgRef.current;
+      displayProgRef.current += delta * 0.25;
 
-        if (Math.abs(delta) < 0.001) {
-          displayProgRef.current = targetProgress.current;
+      if (Math.abs(delta) < 0.001) {
+        displayProgRef.current = targetProgress.current;
+      }
+
+      if (fallbackToVideo) {
+        // Fallback: MP4 scrubbing
+        const video = videoRef.current;
+        if (video && video.readyState >= 1 && isFinite(video.duration)) {
+          if (Math.abs(video.currentTime - displayProgRef.current * video.duration) > 0.001) {
+            video.currentTime = displayProgRef.current * video.duration;
+          }
         }
-
+      } else if (manifestRef.current && canvasRef.current) {
+        // Primary: WebP Canvas Frame Sequence
         const { frameCount, width, height } = manifestRef.current;
-        // Calculate 1-indexed frame number
         const frameIndex = Math.round(displayProgRef.current * (frameCount - 1)) + 1;
-        
         const clampedIndex = Math.max(1, Math.min(frameCount, frameIndex));
 
-        // Draw if we moved to a new frame and it's loaded
         if (clampedIndex !== lastDrawnFrame.current) {
           const cached = imageCache.current.get(clampedIndex);
-          if (cached && cached.loaded) {
+          if (cached && cached.loaded && cached.img) {
             const ctx = canvasRef.current.getContext("2d");
             ctx.drawImage(cached.img, 0, 0, width, height);
             lastDrawnFrame.current = clampedIndex;
           }
         }
-
-        // Trigger progressive preloading based on the target (where they are scrolling to)
+        
+        // Target index for preloader
         const targetIndex = Math.round(targetProgress.current * (frameCount - 1)) + 1;
         preloadSurroundingFrames(targetIndex);
       }
@@ -172,7 +239,7 @@ export default function HeroConstruction() {
     return () => {
       if (rAFRef.current) cancelAnimationFrame(rAFRef.current);
     };
-  }, []);
+  }, [fallbackToVideo]);
 
 
   return (
@@ -201,23 +268,36 @@ export default function HeroConstruction() {
                 priority
               />
               
-              {/* Subtle Loading Indicator if manifest takes time */}
+              {/* Subtle Loading Indicator */}
               <div className="absolute bottom-12 inset-x-0 flex justify-center z-20">
-                <p className="text-[9px] tracking-[0.3em] uppercase font-montserrat text-brand-gold/60 animate-pulse">
-                  {isArabic ? "جاري التحميل" : "Architecture"}
+                <p className="text-[9px] tracking-[0.3em] uppercase font-montserrat text-brand-gold/80 flex gap-2 items-center animate-pulse">
+                  <span>{isArabic ? "جاري التحميل" : "ARCHITECTURE"}</span>
+                  {!fallbackToVideo && <span>{loadPercent}%</span>}
                 </p>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Canvas Sequence */}
+        {/* Visual Engine */}
         <div className="absolute inset-0">
-          <canvas
-            ref={canvasRef}
-            className="w-full h-full object-cover"
-            aria-hidden="true"
-          />
+          {fallbackToVideo ? (
+            <video
+              ref={videoRef}
+              src="/videos/architectural_construction.mp4"
+              muted
+              playsInline
+              preload="auto"
+              className="w-full h-full object-cover"
+              aria-hidden="true"
+            />
+          ) : (
+            <canvas
+              ref={canvasRef}
+              className="w-full h-full object-cover"
+              aria-hidden="true"
+            />
+          )}
         </div>
 
         {/* Overlays */}

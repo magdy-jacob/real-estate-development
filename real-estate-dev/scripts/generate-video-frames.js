@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const ffmpeg = require("ffmpeg-static");
 
-const inputVideo = path.join(__dirname, "..", "public", "videos", "architectural-construction-web.mp4");
+const inputVideo = path.join(__dirname, "..", "public", "videos", "architectural_construction.mp4");
 const outputDir = path.join(__dirname, "..", "public", "videos", "frames");
 const manifestPath = path.join(outputDir, "manifest.json");
 

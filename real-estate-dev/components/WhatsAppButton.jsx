@@ -9,9 +9,13 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
-export default function WhatsAppButton() {
+export default function WhatsAppButton({ message }) {
   const { isArabic } = useLanguage();
-  const href = `https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`;
+  
+  let href = `https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`;
+  if (message) {
+    href += `?text=${encodeURIComponent(message)}`;
+  }
 
   return (
     <a

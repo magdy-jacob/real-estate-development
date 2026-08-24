@@ -13,6 +13,8 @@ import Breadcrumb from "@/components/Breadcrumb";
 import { useLanguage } from "@/context/LanguageContext";
 import { getPropertyBySlug } from "@/data/properties";
 
+import PropertyDeepDive from "@/components/PropertyDeepDive";
+
 /* ── Gallery sub-component ── */
 function Gallery({ images, title }) {
   const [active,    setActive]    = useState(0);
@@ -171,19 +173,28 @@ export default function PropertyPage({ params }) {
                   </div>
 
                   {/* CTA */}
-                  <Link
-                    href="/contact"
-                    className={`group flex items-center gap-3 bg-brand-dark text-brand-offwhite px-7 py-4 w-full justify-center hover:bg-brand-secondary transition-colors duration-350 ${
-                      isArabic ? "flex-row-reverse font-alexandria text-sm" : "font-montserrat text-[10px] tracking-[0.18em] uppercase"
-                    }`}
-                  >
-                    {isArabic ? "احجز زيارتك" : "Book a Visit"}
-                    <span className={`text-brand-gold transition-transform duration-300 ${
-                      isArabic ? "group-hover:-translate-x-1" : "group-hover:translate-x-1"
-                    }`}>
-                      {isArabic ? "←" : "→"}
-                    </span>
-                  </Link>
+                  <div className={`flex flex-col gap-3 ${isArabic ? "md:flex-row-reverse md:gap-4" : "md:flex-row md:gap-4"}`}>
+                    <Link
+                      href="/contact"
+                      className={`group flex items-center justify-center gap-3 bg-brand-dark text-brand-offwhite px-6 py-4 flex-1 hover:bg-brand-secondary transition-colors duration-350 ${
+                        isArabic ? "flex-row-reverse font-alexandria text-sm" : "font-montserrat text-[10px] tracking-[0.18em] uppercase"
+                      }`}
+                    >
+                      {isArabic ? "احجز زيارة خاصة" : "Book a Private Viewing"}
+                      <span className={`text-brand-gold transition-transform duration-300 ${
+                        isArabic ? "group-hover:-translate-x-1" : "group-hover:translate-x-1"
+                      }`}>
+                        {isArabic ? "←" : "→"}
+                      </span>
+                    </Link>
+                    <button
+                      className={`flex items-center justify-center gap-3 border border-brand-dark/20 text-brand-dark px-6 py-4 flex-1 hover:border-brand-dark hover:bg-brand-dark hover:text-brand-offwhite transition-all duration-350 ${
+                        isArabic ? "font-alexandria text-sm" : "font-montserrat text-[10px] tracking-[0.18em] uppercase"
+                      }`}
+                    >
+                      {isArabic ? "طلب الكتيب" : "Request Brochure"}
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -236,10 +247,11 @@ export default function PropertyPage({ params }) {
           </div>
         </section>
 
+        <PropertyDeepDive isArabic={isArabic} />
         <ContactSection />
         <Footer />
       </main>
-      <WhatsAppButton />
+      <WhatsAppButton message={isArabic ? `مرحباً، أنا مهتم بمشروع ${title} وأرغب في معرفة المزيد عن الأسعار وخطط الدفع.` : `Hi, I'm interested in ${title} and would like to know more about availability and payment plans.`} />
     </>
   );
 }

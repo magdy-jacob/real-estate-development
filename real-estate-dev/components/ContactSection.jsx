@@ -9,7 +9,10 @@ export default function ContactSection() {
   const { isArabic, t } = useLanguage();
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { once: true, margin: "-60px" });
-  const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
+  const [form, setForm] = useState({ 
+    name: "", phone: "", email: "", interestedIn: "", 
+    propertyType: "", budget: "", contactMethod: "", contactTime: "", intent: "", message: "" 
+  });
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
 
@@ -22,14 +25,16 @@ export default function ContactSection() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSending(true);
-    // Demo: simulate async submission
     await new Promise((r) => setTimeout(r, 1200));
     setSending(false);
     setSubmitted(true);
-    // TODO: connect to Resend / EmailJS / API route here
   };
 
   const fieldClass = `w-full bg-transparent border-b border-brand-offwhite/20 py-4 text-brand-offwhite/90 placeholder-brand-offwhite/25 focus:outline-none focus:border-brand-gold transition-colors duration-300 ${
+    isArabic ? "text-right font-alexandria text-sm" : "font-montserrat text-xs tracking-[0.08em]"
+  }`;
+
+  const selectClass = `w-full bg-transparent border-b border-brand-offwhite/20 py-4 text-brand-offwhite/90 focus:outline-none focus:border-brand-gold transition-colors duration-300 appearance-none ${
     isArabic ? "text-right font-alexandria text-sm" : "font-montserrat text-xs tracking-[0.08em]"
   }`;
 
@@ -40,17 +45,17 @@ export default function ContactSection() {
       aria-labelledby="contact-heading"
       id="contact"
     >
-      {/* Decorative elements */}
       <div className="absolute top-0 inset-x-0 h-px bg-brand-offwhite/6" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
-        <div className={`grid grid-cols-1 lg:grid-cols-2 gap-20 ${isArabic ? "lg:grid-flow-col-dense" : ""}`}>
+        <div className={`grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 ${isArabic ? "lg:grid-flow-col-dense" : ""}`}>
+          
           {/* Left: Headlines */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
-            className={`${isArabic ? "lg:col-start-2 text-right" : ""}`}
+            className={`lg:col-span-5 ${isArabic ? "lg:col-start-8 text-right" : ""}`}
           >
             <div className={`flex items-center gap-4 mb-8 ${isArabic ? "flex-row-reverse" : ""}`}>
               <div className="w-8 h-px bg-brand-gold" />
@@ -82,7 +87,6 @@ export default function ContactSection() {
               {t(c.subtext)}
             </p>
 
-            {/* Contact details */}
             <div className={`space-y-4 ${isArabic ? "text-right" : ""}`}>
               <div>
                 <p
@@ -123,7 +127,7 @@ export default function ContactSection() {
             initial={{ opacity: 0, y: 24 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.15 }}
-            className={isArabic ? "lg:col-start-1" : ""}
+            className={`lg:col-span-7 ${isArabic ? "lg:col-start-1" : ""}`}
           >
             {submitted ? (
               <motion.div
@@ -144,80 +148,60 @@ export default function ContactSection() {
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className={`space-y-8 ${isArabic ? "text-right" : ""}`}
+                className={`grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 ${isArabic ? "text-right" : ""}`}
                 noValidate
               >
+                <div className="md:col-span-2">
+                  <input id="contact-name" name="name" type="text" required value={form.name} onChange={handleChange} placeholder={t(c.fields.name)} className={fieldClass} dir={isArabic ? "rtl" : "ltr"} />
+                </div>
                 <div>
-                  <label htmlFor="contact-name" className="sr-only">
-                    {t(c.fields.name)}
-                  </label>
-                  <input
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    required
-                    value={form.name}
-                    onChange={handleChange}
-                    placeholder={t(c.fields.name)}
-                    className={fieldClass}
-                    dir={isArabic ? "rtl" : "ltr"}
-                  />
+                  <input id="contact-phone" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder={t(c.fields.phone)} className={fieldClass} dir="ltr" />
+                </div>
+                <div>
+                  <input id="contact-email" name="email" type="email" required value={form.email} onChange={handleChange} placeholder={t(c.fields.email)} className={fieldClass} dir="ltr" />
                 </div>
 
                 <div>
-                  <label htmlFor="contact-phone" className="sr-only">
-                    {t(c.fields.phone)}
-                  </label>
-                  <input
-                    id="contact-phone"
-                    name="phone"
-                    type="tel"
-                    value={form.phone}
-                    onChange={handleChange}
-                    placeholder={t(c.fields.phone)}
-                    className={fieldClass}
-                    dir="ltr"
-                  />
+                  <select name="interestedIn" value={form.interestedIn} onChange={handleChange} className={selectClass} dir={isArabic ? "rtl" : "ltr"}>
+                    <option value="" disabled>{isArabic ? "مهتم بـ" : "Interested In"}</option>
+                    <option value="the-verdant-residence" className="bg-brand-dark">{isArabic ? "مقر فيردانت" : "The Verdant Residence"}</option>
+                    <option value="al-narjis" className="bg-brand-dark">{isArabic ? "مقر النرجس" : "Al Narjis Residence"}</option>
+                    <option value="coral" className="bg-brand-dark">{isArabic ? "مقر كورال" : "Coral Residence"}</option>
+                  </select>
                 </div>
-
                 <div>
-                  <label htmlFor="contact-email" className="sr-only">
-                    {t(c.fields.email)}
-                  </label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder={t(c.fields.email)}
-                    className={fieldClass}
-                    dir="ltr"
-                  />
+                  <select name="propertyType" value={form.propertyType} onChange={handleChange} className={selectClass} dir={isArabic ? "rtl" : "ltr"}>
+                    <option value="" disabled>{isArabic ? "نوع العقار" : "Property Type"}</option>
+                    <option value="villa" className="bg-brand-dark">{isArabic ? "فيلا" : "Villa"}</option>
+                    <option value="penthouse" className="bg-brand-dark">{isArabic ? "بنتهاوس" : "Penthouse"}</option>
+                  </select>
                 </div>
-
+                
                 <div>
-                  <label htmlFor="contact-message" className="sr-only">
-                    {t(c.fields.message)}
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    rows={4}
-                    value={form.message}
-                    onChange={handleChange}
-                    placeholder={t(c.fields.message)}
-                    className={`${fieldClass} resize-none`}
-                    dir={isArabic ? "rtl" : "ltr"}
-                  />
+                  <select name="budget" value={form.budget} onChange={handleChange} className={selectClass} dir={isArabic ? "rtl" : "ltr"}>
+                    <option value="" disabled>{isArabic ? "الميزانية المتوقعة" : "Budget Range"}</option>
+                    <option value="under-1m" className="bg-brand-dark">{isArabic ? "أقل من ١ مليون ريال" : "Under 1M SAR"}</option>
+                    <option value="1m-3m" className="bg-brand-dark">{isArabic ? "١ - ٣ مليون ريال" : "1M - 3M SAR"}</option>
+                    <option value="3m-plus" className="bg-brand-dark">{isArabic ? "أكثر من ٣ مليون ريال" : "3M+ SAR"}</option>
+                  </select>
+                </div>
+                <div>
+                  <select name="intent" value={form.intent} onChange={handleChange} className={selectClass} dir={isArabic ? "rtl" : "ltr"}>
+                    <option value="" disabled>{isArabic ? "الغرض" : "I want to..."}</option>
+                    <option value="brochure" className="bg-brand-dark">{isArabic ? "تحميل الكتيب" : "Request Brochure"}</option>
+                    <option value="viewing" className="bg-brand-dark">{isArabic ? "حجز زيارة" : "Book a Viewing"}</option>
+                  </select>
                 </div>
 
-                <div className={`flex ${isArabic ? "justify-end" : ""}`}>
+                <div className="md:col-span-2">
+                  <textarea id="contact-message" name="message" rows={3} value={form.message} onChange={handleChange} placeholder={t(c.fields.message)} className={`${fieldClass} resize-none`} dir={isArabic ? "rtl" : "ltr"} />
+                </div>
+
+                <div className={`md:col-span-2 flex mt-4 ${isArabic ? "justify-end" : ""}`}>
                   <button
                     type="submit"
                     disabled={sending}
-                    className={`group relative border border-brand-offwhite/20 hover:border-brand-gold px-10 py-4 text-brand-offwhite/80 hover:text-brand-offwhite transition-all duration-300 disabled:opacity-50 ${
+                    className={`group relative border border-brand-offwhite/20 hover:border-brand-gold px-12 py-5 text-brand-offwhite/80 hover:text-brand-offwhite transition-all duration-300 disabled:opacity-50 ${
                       isArabic ? "font-alexandria text-sm" : "font-montserrat text-[11px] tracking-[0.2em] uppercase"
                     }`}
                   >
@@ -229,7 +213,6 @@ export default function ContactSection() {
                     ) : (
                       t(c.fields.submit)
                     )}
-                    {/* Gold underline on hover */}
                     <span className="absolute bottom-0 left-0 w-0 h-px bg-brand-gold group-hover:w-full transition-all duration-500" />
                   </button>
                 </div>
