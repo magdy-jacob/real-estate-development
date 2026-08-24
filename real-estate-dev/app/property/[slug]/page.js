@@ -9,7 +9,7 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Breadcrumb from "@/components/Breadcrumb";
 import { useLanguage } from "@/context/LanguageContext";
-import { getPropertyBySlug, properties } from "@/data/properties";
+import { getProjectBySlug } from "@/data/projects";
 
 // New modular components for specific sections
 import FullscreenGallery from "./FullscreenGallery";
@@ -21,7 +21,7 @@ import RelatedResidences from "./RelatedResidences";
 export default function PropertyPage({ params }) {
   const { isArabic } = useLanguage();
   const { slug }     = use(params);
-  const property     = getPropertyBySlug(slug);
+  const property     = getProjectBySlug(slug);
 
   if (!property) notFound();
 
