@@ -10,6 +10,7 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { useLanguage } from "@/context/LanguageContext";
 import { getProjectBySlug } from "@/data/projects";
+import { siteConfig } from "@/data/content";
 import PropertyDeepDive from "@/components/PropertyDeepDive";
 import ContactSection from "@/components/ContactSection";
 import PrivateViewingForm from "@/components/PrivateViewingForm";
@@ -102,10 +103,10 @@ export default function ProjectPage({ params }) {
                 <a href="#brochure" className={`flex items-center justify-center gap-3 bg-brand-gold text-brand-dark px-8 py-4 hover:bg-white transition-colors duration-300 ${isArabic ? "font-alexandria text-sm" : "font-montserrat text-[11px] tracking-[0.15em] uppercase"}`}>
                   {isArabic ? "طلب الكتيب" : "Request Brochure"}
                 </a>
-                <a href="#units" className={`flex items-center justify-center gap-3 border border-brand-offwhite/30 text-brand-offwhite px-8 py-4 hover:bg-brand-offwhite hover:text-brand-dark transition-colors duration-300 ${isArabic ? "font-alexandria text-sm" : "font-montserrat text-[11px] tracking-[0.15em] uppercase"}`}>
-                  {isArabic ? "استكشف الوحدات" : "Explore Residences"}
+                <a href="#viewing" className={`flex items-center justify-center gap-3 border border-brand-offwhite/30 text-brand-offwhite px-8 py-4 hover:bg-brand-offwhite hover:text-brand-dark transition-colors duration-300 ${isArabic ? "font-alexandria text-sm" : "font-montserrat text-[11px] tracking-[0.15em] uppercase"}`}>
+                  {isArabic ? "حجز موعد خاص" : "Book a Private Viewing"}
                 </a>
-                <a href={`https://wa.me/966500000000?text=${encodeURIComponent(isArabic ? `مرحباً، أنا مهتم بمشروع ${name}.` : `Hi, I'm interested in ${name}.`)}`} target="_blank" rel="noreferrer" className={`flex items-center justify-center gap-3 border border-brand-offwhite/30 text-brand-offwhite px-8 py-4 hover:bg-[#25D366] hover:border-[#25D366] hover:text-white transition-colors duration-300 ${isArabic ? "font-alexandria text-sm" : "font-montserrat text-[11px] tracking-[0.15em] uppercase"}`}>
+                <a href={`https://wa.me/${siteConfig?.whatsapp?.replace(/\D/g, "") || "966500000000"}?text=${encodeURIComponent(isArabic ? `مرحباً، أنا مهتم بمشروع ${name} وأرغب في معرفة المزيد عن التوفر وخطط الدفع.` : `Hi, I'm interested in ${name} and would like to know more about availability and payment plans.`)}`} target="_blank" rel="noreferrer" className={`flex items-center justify-center gap-3 border border-brand-offwhite/30 text-brand-offwhite px-8 py-4 hover:bg-[#25D366] hover:border-[#25D366] hover:text-white transition-colors duration-300 ${isArabic ? "font-alexandria text-sm" : "font-montserrat text-[11px] tracking-[0.15em] uppercase"}`}>
                   {isArabic ? "واتساب" : "WhatsApp"}
                 </a>
               </div>
@@ -157,36 +158,41 @@ export default function ProjectPage({ params }) {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse" dir={isArabic ? "rtl" : "ltr"}>
                 <thead>
-                  <tr className={`border-b border-brand-dark/10 text-brand-dark/50 ${isArabic ? "font-alexandria text-xs" : "font-montserrat text-[10px] tracking-widest uppercase"}`}>
-                    <th className="py-4 font-normal">{isArabic ? "الوحدة" : "Unit"}</th>
-                    <th className="py-4 font-normal">{isArabic ? "النوع" : "Type"}</th>
-                    <th className="py-4 font-normal">{isArabic ? "المساحة" : "Area"}</th>
-                    <th className="py-4 font-normal">{isArabic ? "غرف النوم" : "Beds"}</th>
-                    <th className="py-4 font-normal">{isArabic ? "السعر" : "Price"}</th>
-                    <th className="py-4 font-normal">{isArabic ? "الحالة" : "Status"}</th>
-                    <th className="py-4 font-normal text-right"></th>
+                  <tr className={`border-b border-brand-dark/20 text-brand-dark/40 ${isArabic ? "font-alexandria text-xs" : "font-montserrat text-[9px] tracking-[0.2em] uppercase"}`}>
+                    <th className="py-6 font-medium">{isArabic ? "الوحدة" : "Unit"}</th>
+                    <th className="py-6 font-medium">{isArabic ? "النوع" : "Type"}</th>
+                    <th className="py-6 font-medium">{isArabic ? "المساحة" : "Area"}</th>
+                    <th className="py-6 font-medium">{isArabic ? "غرف النوم" : "Beds"}</th>
+                    <th className="py-6 font-medium">{isArabic ? "السعر" : "Price"}</th>
+                    <th className="py-6 font-medium">{isArabic ? "الحالة" : "Status"}</th>
+                    <th className="py-6 font-medium text-right"></th>
                   </tr>
                 </thead>
                 <tbody className={`text-brand-dark ${isArabic ? "font-alexandria text-sm" : "font-montserrat text-sm"}`}>
                   {project.units.map((u, i) => (
-                    <tr key={i} className="border-b border-brand-dark/5 hover:bg-brand-dark/5 transition-colors">
-                      <td className="py-6 font-medium">{u.id}</td>
-                      <td className="py-6">{isArabic ? u.typeAr : u.typeEn}</td>
-                      <td className="py-6">{isArabic ? u.areaAr : u.areaEn}</td>
-                      <td className="py-6">{u.beds}</td>
-                      <td className="py-6">{isArabic ? u.priceAr : u.priceEn}</td>
+                    <tr key={i} className="border-b border-brand-dark/5 hover:bg-brand-offwhite/50 transition-colors group">
+                      <td className={`py-6 font-medium ${isArabic ? "" : "font-cormorant text-xl"}`}>{u.id}</td>
+                      <td className="py-6 text-brand-dark/70">{isArabic ? u.typeAr : u.typeEn}</td>
+                      <td className="py-6 text-brand-dark/70">{isArabic ? u.areaAr : u.areaEn}</td>
+                      <td className="py-6 text-brand-dark/70">{u.beds}</td>
+                      <td className="py-6 font-medium">{isArabic ? u.priceAr : u.priceEn}</td>
                       <td className="py-6">
-                        <span className={`px-2 py-1 text-xs border ${
-                          u.statusEn === "Available" ? "border-green-400 text-green-600" :
-                          u.statusEn === "Reserved" ? "border-yellow-400 text-yellow-600" : "border-red-400 text-red-600"
-                        }`}>
-                          {isArabic ? u.statusAr : u.statusEn}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className={`w-1.5 h-1.5 rounded-full ${
+                            u.statusEn === "Available" ? "bg-[#25D366]" :
+                            u.statusEn === "Reserved" ? "bg-yellow-500" : "bg-brand-dark/20"
+                          }`} />
+                          <span className={`text-xs ${
+                            u.statusEn === "Available" ? "text-brand-dark" : "text-brand-dark/40"
+                          }`}>
+                            {isArabic ? u.statusAr : u.statusEn}
+                          </span>
+                        </div>
                       </td>
                       <td className="py-6 text-right">
-                        <button className={`text-brand-gold hover:text-brand-dark transition-colors ${isArabic ? "font-alexandria text-xs" : "font-montserrat text-[10px] tracking-widest uppercase"}`}>
-                          {isArabic ? "عرض التفاصيل" : "View Details"}
-                        </button>
+                        <a href="#viewing" className={`inline-block border border-brand-dark/20 px-6 py-2 text-brand-dark opacity-0 group-hover:opacity-100 transition-all hover:bg-brand-dark hover:text-white ${isArabic ? "font-alexandria text-[10px]" : "font-montserrat text-[9px] tracking-widest uppercase"}`}>
+                          {isArabic ? "طلب التفاصيل" : "Inquire"}
+                        </a>
                       </td>
                     </tr>
                   ))}

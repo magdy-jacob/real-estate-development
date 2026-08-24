@@ -163,10 +163,10 @@ export const aboutContent = {
 // =============================================================================
 
 export const companyNumbers = [
-  { prefix: "14", prefixAr: "١٤", labelEn: "Years of Development", labelAr: "سنوات من التطوير" },
-  { prefix: "3", prefixAr: "٣", labelEn: "Signature Developments", labelAr: "مشاريع مميزة" },
-  { prefix: "300+", prefixAr: "+٣٠٠", labelEn: "Residences Delivered", labelAr: "وحدة سكنية سُلّمت" },
-  { prefix: "SAR 2B", prefixAr: "٢ مليار ر.س", labelEn: "Total Development Value", labelAr: "إجمالي قيمة التطوير" },
+  { prefix: "01", prefixAr: "٠١", labelEn: "Signature Development", labelAr: "مشروع مميز" },
+  { prefix: "24+", prefixAr: "+٢٤", labelEn: "Residences", labelAr: "وحدة سكنية" },
+  { prefix: "06", prefixAr: "٠٦", labelEn: "Years of Development", labelAr: "سنوات من التطوير" },
+  { prefix: "SAR X+", prefixAr: "+X ر.س", labelEn: "Development Value (Demo)", labelAr: "قيمة التطوير (تجريبي)" },
 ];
 
 // =============================================================================
@@ -200,23 +200,23 @@ export const featuredProject = {
 
 export const contactContent = {
   eyebrow: {
-    en: "Get in Touch",
-    ar: "تواصل معنا",
+    en: "Private Viewing",
+    ar: "عرض خاص",
   },
   headline: {
-    en: "Let's build what comes next.",
-    ar: "لنصنع معًا ما هو قادم.",
+    en: "Experience the next chapter of living.",
+    ar: "اختبر الفصل التالي من المعيشة.",
   },
   subtext: {
-    en: "Reach out to discuss your future home or investment.",
-    ar: "تواصل معنا للحديث عن منزلك المستقبلي أو فرصتك الاستثمارية.",
+    en: "Request a project brochure or book a private viewing of our model residences.",
+    ar: "اطلب الكتيب التعريفي للمشروع أو احجز موعداً خاصاً لزيارة النماذج السكنية.",
   },
   fields: {
     name:    { en: "Name",    ar: "الاسم"               },
     phone:   { en: "Phone",   ar: "رقم الهاتف"          },
     email:   { en: "Email",   ar: "البريد الإلكتروني"   },
     message: { en: "Message", ar: "رسالتك"              },
-    submit:  { en: "Send Inquiry", ar: "إرسال الطلب"   },
+    submit:  { en: "Submit Request", ar: "إرسال الطلب"   },
   },
   successMessage: {
     en: "Thank you. We'll be in touch shortly.",

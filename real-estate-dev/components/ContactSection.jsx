@@ -186,10 +186,19 @@ export default function ContactSection() {
                   </select>
                 </div>
                 <div>
-                  <select name="intent" value={form.intent} onChange={handleChange} className={selectClass} dir={isArabic ? "rtl" : "ltr"}>
-                    <option value="" disabled>{isArabic ? "الغرض" : "I want to..."}</option>
-                    <option value="brochure" className="bg-brand-dark">{isArabic ? "تحميل الكتيب" : "Request Brochure"}</option>
-                    <option value="viewing" className="bg-brand-dark">{isArabic ? "حجز زيارة" : "Book a Viewing"}</option>
+                  <select name="contactMethod" value={form.contactMethod} onChange={handleChange} className={selectClass} dir={isArabic ? "rtl" : "ltr"}>
+                    <option value="" disabled>{isArabic ? "طريقة التواصل المفضلة" : "Preferred Contact Method"}</option>
+                    <option value="phone" className="bg-brand-dark">{isArabic ? "مكالمة هاتفية" : "Phone Call"}</option>
+                    <option value="whatsapp" className="bg-brand-dark">{isArabic ? "واتساب" : "WhatsApp"}</option>
+                    <option value="email" className="bg-brand-dark">{isArabic ? "البريد الإلكتروني" : "Email"}</option>
+                  </select>
+                </div>
+                <div>
+                  <select name="contactTime" value={form.contactTime} onChange={handleChange} className={selectClass} dir={isArabic ? "rtl" : "ltr"}>
+                    <option value="" disabled>{isArabic ? "وقت التواصل المفضل" : "Preferred Contact Time"}</option>
+                    <option value="morning" className="bg-brand-dark">{isArabic ? "الصباح" : "Morning"}</option>
+                    <option value="afternoon" className="bg-brand-dark">{isArabic ? "بعد الظهر" : "Afternoon"}</option>
+                    <option value="evening" className="bg-brand-dark">{isArabic ? "المساء" : "Evening"}</option>
                   </select>
                 </div>
 

@@ -32,6 +32,13 @@ export const projects = [
     experienceEn: "Living here is a quiet revelation. It is an experience of effortless luxury where meticulous craftsmanship meets modern ease. From the private garden terraces to the smart climate infrastructure, every detail is engineered for the way you live.",
     experienceAr: "العيش هنا هو اكتشاف هادئ. إنها تجربة من الفخامة العفوية حيث تلتقي الحرفية الدقيقة بالراحة الحديثة. من شرفات الحدائق الخاصة إلى البنية التحتية الذكية للمناخ، تم هندسة كل تفصيل ليتناسب مع طريقة عيشك.",
 
+    architectureConcepts: [
+      { id: "form", titleEn: "Form", titleAr: "الشكل", descEn: "Clean, geometric lines define the visual presence.", descAr: "خطوط هندسية نظيفة تحدد الحضور البصري." },
+      { id: "light", titleEn: "Light", titleAr: "الضوء", descEn: "Oriented to capture and diffuse natural illumination.", descAr: "موجه لالتقاط ونشر الإضاءة الطبيعية." },
+      { id: "material", titleEn: "Material", titleAr: "المواد", descEn: "A tactile palette of natural stone and warm timber.", descAr: "لوحة ملموسة من الحجر الطبيعي والخشب الدافئ." },
+      { id: "space", titleEn: "Space", titleAr: "المساحة", descEn: "Volumes designed for calm, connected living.", descAr: "أحجام مصممة لحياة هادئة ومتصلة." }
+    ],
+
     architectureImage: "/images/properties/verdant-residence.jpg",
 
     // Gallery (Categorized)

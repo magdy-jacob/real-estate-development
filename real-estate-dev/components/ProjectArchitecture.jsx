@@ -32,13 +32,16 @@ export default function ProjectArchitecture({ project }) {
               {isArabic ? project.architectureAr : project.architectureEn}
             </p>
 
-            <ul className="grid grid-cols-2 gap-8 border-t border-brand-offwhite/10 pt-8">
-              {themes.map((theme, i) => (
-                <li key={i} className="flex flex-col gap-2">
-                  <span className={`text-brand-offwhite ${isArabic ? "font-alexandria text-lg font-medium" : "font-cormorant text-2xl font-light"}`}>
-                    {isArabic ? theme.ar : theme.en}
+            <ul className="grid grid-cols-2 gap-x-8 gap-y-12 border-t border-brand-offwhite/10 pt-10">
+              {project.architectureConcepts?.map((concept, i) => (
+                <li key={i} className="flex flex-col gap-3">
+                  <span className={`text-brand-offwhite ${isArabic ? "font-alexandria text-xl font-medium" : "font-cormorant text-2xl font-light tracking-wide"}`}>
+                    {isArabic ? concept.titleAr : concept.titleEn}
                   </span>
-                  <span className="w-6 h-px bg-brand-gold/50" />
+                  <span className="w-6 h-px bg-brand-gold" />
+                  <p className={`text-brand-offwhite/50 ${isArabic ? "font-alexandria text-xs leading-[2]" : "font-montserrat text-xs leading-relaxed"}`}>
+                    {isArabic ? concept.descAr : concept.descEn}
+                  </p>
                 </li>
               ))}
             </ul>

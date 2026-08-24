@@ -7,6 +7,7 @@ import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { useLanguage } from "@/context/LanguageContext";
 import ConstructionOverlay from "./ConstructionOverlay";
 import ProgressBar from "./ProgressBar";
+import Link from "next/link";
 
 /**
  * HeroConstruction v5 - WebP Canvas Sequence + MP4 Fallback
@@ -371,14 +372,19 @@ export default function HeroConstruction() {
         )}
 
         {displayProgress > 0.95 && (
-          <div className="absolute bottom-20 inset-x-0 flex justify-center z-20 pointer-events-none">
-            <div className="text-center">
+          <div className="absolute bottom-20 inset-x-0 flex flex-col items-center justify-center z-30 pointer-events-auto">
+            <div className="text-center pointer-events-auto animate-in fade-in slide-in-from-bottom-4 duration-700">
               <p
-                className={`text-brand-offwhite/35 text-[10px] tracking-[0.28em] uppercase mb-1.5 font-montserrat`}
+                className={`text-brand-offwhite/60 text-[10px] tracking-[0.28em] uppercase mb-5 font-montserrat`}
               >
-                {isArabic ? "اكتمل البناء" : "Construction complete"}
+                {isArabic ? "استكشف مقر فيردانت" : "Explore The Verdant Residence"}
               </p>
-              <div className="mx-auto w-px h-6 bg-brand-gold/40 animate-pulse" />
+              <Link
+                href="/developments/the-verdant-residence"
+                className={`inline-flex items-center justify-center gap-3 border border-brand-gold/40 bg-brand-dark/50 backdrop-blur-sm text-brand-gold px-8 py-3.5 hover:bg-brand-gold hover:text-brand-dark transition-colors duration-300 ${isArabic ? "font-alexandria text-xs" : "font-montserrat text-[10px] tracking-[0.15em] uppercase"}`}
+              >
+                {isArabic ? "اكتشف المشروع" : "Discover the Project"}
+              </Link>
             </div>
           </div>
         )}

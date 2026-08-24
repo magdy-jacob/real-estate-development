@@ -24,18 +24,19 @@ export default function PropertyDeepDive({ project, isArabic }) {
               {isArabic ? "أسلوب حياة متكامل" : "Curated Lifestyle"}
             </h2>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-12 gap-x-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-12">
               {project.amenities.map((item, i) => (
-                <div key={i} className="group relative border border-brand-dark/5 p-6 hover:border-brand-gold/40 transition-colors duration-500 bg-white">
-                  <div className="relative w-full aspect-[16/9] mb-6 overflow-hidden bg-brand-dark/5">
+                <div key={i} className="group flex flex-col">
+                  <div className="relative w-full aspect-[4/5] mb-6 overflow-hidden bg-brand-dark/5">
                     {item.image && (
-                      <Image src={item.image} alt={isArabic ? item.titleAr : item.titleEn} fill className="object-cover group-hover:scale-105 transition-transform duration-700 mix-blend-multiply" />
+                      <Image src={item.image} alt={isArabic ? item.titleAr : item.titleEn} fill className="object-cover group-hover:scale-105 transition-transform duration-1000 ease-out mix-blend-multiply" />
                     )}
                   </div>
-                  <h3 className={`text-brand-dark mb-2 ${isArabic ? "font-alexandria text-lg" : "font-montserrat text-sm tracking-wide uppercase"}`}>
+                  <h3 className={`text-brand-dark mb-3 ${isArabic ? "font-alexandria text-xl font-medium" : "font-cormorant text-2xl font-light"}`}>
                     {isArabic ? item.titleAr : item.titleEn}
                   </h3>
-                  <p className={`text-brand-dark/50 ${isArabic ? "font-alexandria text-sm leading-relaxed" : "font-montserrat text-xs leading-relaxed"}`}>
+                  <div className="w-6 h-px bg-brand-gold mb-3" />
+                  <p className={`text-brand-dark/60 ${isArabic ? "font-alexandria text-sm leading-[2]" : "font-montserrat text-xs leading-relaxed"}`}>
                     {isArabic ? item.descAr : item.descEn}
                   </p>
                 </div>
@@ -81,8 +82,26 @@ export default function PropertyDeepDive({ project, isArabic }) {
                   <Image src={project.masterplanImage} alt="Masterplan" fill className="object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-700" />
                   {/* Hotspots Demo */}
                   {project.masterplanHotspots?.map((spot, i) => (
-                    <div key={i} className="absolute w-6 h-6 bg-brand-gold/80 rounded-full flex items-center justify-center cursor-pointer hover:scale-110 transition-transform group-hover:animate-pulse" style={{ left: `${spot.x}%`, top: `${spot.y}%` }}>
-                      <span className="w-2 h-2 bg-brand-dark rounded-full" />
+                    <div key={i} className="absolute group/spot cursor-pointer" style={{ left: `${spot.x}%`, top: `${spot.y}%` }}>
+                      <div className="w-6 h-6 bg-brand-gold/80 rounded-full flex items-center justify-center hover:scale-110 transition-transform shadow-lg shadow-black/20">
+                        <span className="w-2 h-2 bg-brand-dark rounded-full" />
+                      </div>
+                      <div className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-3 bg-brand-dark border border-brand-offwhite/10 p-4 shadow-xl opacity-0 pointer-events-none group-hover/spot:opacity-100 transition-opacity duration-300 w-max min-w-[200px] z-20 ${isArabic ? "text-right" : "text-left"}`}>
+                        <p className={`text-brand-gold mb-1 ${isArabic ? "font-alexandria text-sm font-medium" : "font-cormorant text-base"}`}>{isArabic ? spot.nameAr : spot.nameEn}</p>
+                        <p className={`text-brand-offwhite mb-3 ${isArabic ? "font-alexandria text-xs" : "font-montserrat text-[10px] tracking-widest uppercase"}`}>{isArabic ? spot.typeAr : spot.typeEn}</p>
+                        <div className={`grid grid-cols-2 gap-2 text-brand-offwhite/60 mb-3 border-t border-brand-offwhite/10 pt-2 ${isArabic ? "font-alexandria text-[10px]" : "font-montserrat text-[9px] uppercase"}`}>
+                          <div><span className="block text-brand-offwhite/40 mb-0.5">{isArabic ? "المساحة" : "Area"}</span>{isArabic ? spot.areaAr : spot.areaEn}</div>
+                          <div><span className="block text-brand-offwhite/40 mb-0.5">{isArabic ? "السعر" : "Price"}</span>{isArabic ? spot.priceAr : spot.priceEn}</div>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className={`px-2 py-1 text-[9px] border ${spot.statusEn === "Available" ? "border-green-400 text-green-400" : "border-brand-offwhite/30 text-brand-offwhite/50"}`}>
+                            {isArabic ? spot.statusAr : spot.statusEn}
+                          </span>
+                          <span className={`text-brand-gold hover:text-white transition-colors ${isArabic ? "font-alexandria text-[10px]" : "font-montserrat text-[9px] uppercase tracking-widest"}`}>
+                            {isArabic ? "عرض الوحدة" : "View Unit"}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -122,14 +141,32 @@ export default function PropertyDeepDive({ project, isArabic }) {
                     <p className={`text-brand-gold mb-6 ${isArabic ? "font-alexandria text-sm" : "font-montserrat text-xs tracking-widest uppercase"}`}>
                       {isArabic ? plan.areaAr : plan.areaEn}
                     </p>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="text-center p-3 border border-brand-dark/5 bg-brand-offwhite/50">
-                        <span className="block text-xl text-brand-dark mb-1">{plan.beds}</span>
-                        <span className={`text-brand-dark/50 ${isArabic ? "font-alexandria text-[10px]" : "font-montserrat text-[9px] uppercase tracking-wider"}`}>{isArabic ? "غرف نوم" : "Beds"}</span>
+                    <div className="grid grid-cols-3 gap-2 mb-6">
+                      <div className="text-center p-2 border border-brand-dark/5 bg-brand-offwhite/50">
+                        <span className="block text-lg text-brand-dark mb-0.5">{plan.beds}</span>
+                        <span className={`text-brand-dark/50 ${isArabic ? "font-alexandria text-[9px]" : "font-montserrat text-[8px] uppercase tracking-wider"}`}>{isArabic ? "غرف نوم" : "Beds"}</span>
                       </div>
-                      <div className="text-center p-3 border border-brand-dark/5 bg-brand-offwhite/50">
-                        <span className="block text-xl text-brand-dark mb-1">{plan.baths}</span>
-                        <span className={`text-brand-dark/50 ${isArabic ? "font-alexandria text-[10px]" : "font-montserrat text-[9px] uppercase tracking-wider"}`}>{isArabic ? "حمامات" : "Baths"}</span>
+                      <div className="text-center p-2 border border-brand-dark/5 bg-brand-offwhite/50">
+                        <span className="block text-lg text-brand-dark mb-0.5">{plan.baths}</span>
+                        <span className={`text-brand-dark/50 ${isArabic ? "font-alexandria text-[9px]" : "font-montserrat text-[8px] uppercase tracking-wider"}`}>{isArabic ? "حمامات" : "Baths"}</span>
+                      </div>
+                      <div className="text-center p-2 border border-brand-dark/5 bg-brand-offwhite/50">
+                        <span className="block text-lg text-brand-dark mb-0.5">{plan.parking}</span>
+                        <span className={`text-brand-dark/50 ${isArabic ? "font-alexandria text-[9px]" : "font-montserrat text-[8px] uppercase tracking-wider"}`}>{isArabic ? "مواقف" : "Parking"}</span>
+                      </div>
+                    </div>
+                    
+                    <div className={`flex flex-col gap-2 ${isArabic ? "text-sm font-alexandria" : "text-[10px] font-montserrat uppercase tracking-widest"}`}>
+                      <button className="w-full py-3 bg-brand-dark text-brand-offwhite hover:bg-brand-secondary transition-colors">
+                        {isArabic ? "عرض المخطط" : "View Floor Plan"}
+                      </button>
+                      <div className="flex gap-2">
+                        <button className="w-1/2 py-3 border border-brand-dark/20 text-brand-dark hover:bg-brand-dark/5 transition-colors">
+                          {isArabic ? "تحميل المخطط" : "Download"}
+                        </button>
+                        <a href="#viewing" className="flex items-center justify-center w-1/2 py-3 border border-brand-dark/20 text-brand-dark hover:bg-brand-dark/5 transition-colors">
+                          {isArabic ? "طلب تفاصيل" : "Request Details"}
+                        </a>
                       </div>
                     </div>
                   </div>
