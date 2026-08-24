@@ -34,9 +34,10 @@ export const siteConfig = {
 // =============================================================================
 
 export const navLinks = [
-  { href: "/",       labelEn: "Home",    labelAr: "الرئيسية"   },
-  { href: "/about",  labelEn: "About",   labelAr: "من نحن"     },
-  { href: "/contact",labelEn: "Contact", labelAr: "تواصل معنا" },
+  { href: "/",             labelEn: "Home",         labelAr: "الرئيسية"   },
+  { href: "/#developments",labelEn: "Developments", labelAr: "المشاريع"     },
+  { href: "/about",        labelEn: "About",        labelAr: "من نحن"     },
+  { href: "/contact",      labelEn: "Contact",      labelAr: "تواصل معنا" },
 ];
 
 // =============================================================================
@@ -46,44 +47,52 @@ export const navLinks = [
 
 export const constructionStages = [
   {
+    id: "land",
+    start: 0,    end: 0.15,
+    labelEn: "LAND",
+    labelAr: "الأرض",
+    descEn:  "Vision.",
+    descAr:  "الرؤية.",
+  },
+  {
     id: "foundation",
-    start: 0,    end: 0.18,
-    labelEn: "THE FOUNDATION",
+    start: 0.15, end: 0.30,
+    labelEn: "FOUNDATION",
     labelAr: "الأساس",
-    descEn:  "Where every vision begins.",
-    descAr:  "من هنا تبدأ كل رؤية.",
+    descEn:  "Precision.",
+    descAr:  "الدقة.",
   },
   {
     id: "structure",
-    start: 0.18, end: 0.38,
-    labelEn: "THE STRUCTURE",
+    start: 0.30, end: 0.50,
+    labelEn: "STRUCTURE",
     labelAr: "الهيكل",
-    descEn:  "Built with precision.",
-    descAr:  "يُشيَّد بدقة متناهية.",
+    descEn:  "Strength.",
+    descAr:  "القوة.",
   },
   {
-    id: "form",
-    start: 0.38, end: 0.62,
-    labelEn: "THE FORM",
-    labelAr: "التكوين",
-    descEn:  "Architecture takes shape.",
-    descAr:  "حيث تتشكّل العمارة وتأخذ هيئتها.",
+    id: "architecture",
+    start: 0.50, end: 0.70,
+    labelEn: "ARCHITECTURE",
+    labelAr: "العمارة",
+    descEn:  "Identity.",
+    descAr:  "الهوية.",
   },
   {
-    id: "detail",
-    start: 0.62, end: 0.84,
-    labelEn: "THE DETAIL",
-    labelAr: "التفاصيل",
-    descEn:  "Every element has a purpose.",
-    descAr:  "كل عنصر يحمل غايته.",
+    id: "landscape",
+    start: 0.70, end: 0.85,
+    labelEn: "LANDSCAPE",
+    labelAr: "المناظر الطبيعية",
+    descEn:  "Life.",
+    descAr:  "الحياة.",
   },
   {
-    id: "finish",
-    start: 0.84, end: 1,
-    labelEn: "THE FINISH",
-    labelAr: "اللمسة الأخيرة",
-    descEn:  "A place becomes home.",
-    descAr:  "حين يصبح المكان بيتًا.",
+    id: "reveal",
+    start: 0.85, end: 1,
+    labelEn: "FINAL REVEAL",
+    labelAr: "المشهد الأخير",
+    descEn:  "Legacy.",
+    descAr:  "الإرث.",
   },
 ];
 
@@ -93,12 +102,12 @@ export const constructionStages = [
 
 export const heroContent = {
   headline: {
-    en: "Real Estate Development",
-    ar: "تطوير عقاري",
+    en: "BUILDING THE NEXT GENERATION OF RIYADH",
+    ar: "نبني الجيل القادم من الرياض",
   },
   subheadline: {
-    en: "We build spaces designed for the way life should feel.",
-    ar: "نطوّر مساحات صُمِّمت لتمنح الحياة معناها الأعمق.",
+    en: "Thoughtfully designed residences where architecture, nature and modern living come together.",
+    ar: "مساكن مصممة بعناية حيث تتلاقى العمارة والطبيعة والحياة العصرية.",
   },
   cta: {
     en: "Book a Visit",
@@ -154,30 +163,10 @@ export const aboutContent = {
 // =============================================================================
 
 export const companyNumbers = [
-  {
-    prefix:   "01",
-    prefixAr: "٠١",
-    labelEn:  "Signature Project",
-    labelAr:  "مشروع متميز",
-  },
-  {
-    prefix:   "24+",
-    prefixAr: "٢٤+",
-    labelEn:  "Residences Delivered",
-    labelAr:  "وحدة سكنية مسلَّمة",
-  },
-  {
-    prefix:   "06",
-    prefixAr: "٠٦",
-    labelEn:  "Years of Development",
-    labelAr:  "سنوات من التطوير",
-  },
-  {
-    prefix:   "$200K+",
-    prefixAr: "٢٠٠K+",
-    labelEn:  "Average Property Value",
-    labelAr:  "متوسط قيمة العقار",
-  },
+  { prefix: "14", prefixAr: "١٤", labelEn: "Years of Development", labelAr: "سنوات من التطوير" },
+  { prefix: "3", prefixAr: "٣", labelEn: "Signature Developments", labelAr: "مشاريع مميزة" },
+  { prefix: "300+", prefixAr: "+٣٠٠", labelEn: "Residences Delivered", labelAr: "وحدة سكنية سُلّمت" },
+  { prefix: "SAR 2B", prefixAr: "٢ مليار ر.س", labelEn: "Total Development Value", labelAr: "إجمالي قيمة التطوير" },
 ];
 
 // =============================================================================

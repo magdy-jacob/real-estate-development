@@ -3,16 +3,15 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
-import PropertyCard from "./PropertyCard";
-import { properties } from "@/data/properties";
+import ProjectCard from "./ProjectCard";
+import { projects } from "@/data/projects";
 
 /**
- * PropertyShowcase — v3
+ * Signature Developments
  *
- * Carousel of 9 properties.
+ * Carousel of 3 projects.
  * Desktop: shows 3 cards, drag and arrows.
  * Mobile: shows 1 card.
- * Custom SSR safe bounds logic.
  */
 export default function PropertyShowcase() {
   const { isArabic } = useLanguage();
@@ -24,7 +23,7 @@ export default function PropertyShowcase() {
   const [isMobile, setIsMobile] = useState(true);
   const [dragBounds, setDragBounds] = useState({ left: 0, right: 0 });
 
-  const total = properties.length;
+  const total = projects.length;
   // Determine how many cards are visible based on screen size
   const cardsVisible = isMobile ? 1 : 3;
   // Maximum scroll index to prevent empty space at the end
@@ -61,21 +60,16 @@ export default function PropertyShowcase() {
   const canPrev = isArabic ? current < maxIndex : current > 0;
   const canNext = isArabic ? current > 0        : current < maxIndex;
 
-  // Format progress indicator e.g., 01 — 03 / 09
+  // Format progress indicator e.g., 01 — 03 / 03
   const displayStart = current + 1;
   const displayEnd = Math.min(current + cardsVisible, total);
   const progressText = `${String(displayStart).padStart(2, "0")} — ${String(displayEnd).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
 
-  // Card width calculation for Framer Motion x position
-  // 100% / cardsVisible gives the base width, minus a bit for gap
-  // Gap is 24px (6rem) or 32px (8rem) based on breakpoints.
-  // Using a simpler approach: track the item width.
   const [itemWidth, setItemWidth] = useState(0);
   
   useEffect(() => {
     if (carouselRef.current && carouselRef.current.firstElementChild) {
       const card = carouselRef.current.firstElementChild;
-      const style = window.getComputedStyle(card);
       const gap = parseFloat(window.getComputedStyle(carouselRef.current).gap) || 0;
       setItemWidth(card.offsetWidth + gap);
     }
@@ -83,10 +77,10 @@ export default function PropertyShowcase() {
 
   return (
     <section
-      id="properties"
+      id="developments"
       ref={sectionRef}
       className="relative bg-brand-offwhite py-24 md:py-32 overflow-hidden"
-      aria-label={isArabic ? "معرض العقارات" : "Property showcase"}
+      aria-label={isArabic ? "مشاريعنا المميزة" : "Signature Developments"}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
         {/* Header */}
@@ -101,7 +95,7 @@ export default function PropertyShowcase() {
               <span className={`text-[9px] tracking-[0.3em] uppercase text-brand-secondary ${
                 isArabic ? "font-alexandria" : "font-montserrat"
               }`}>
-                {isArabic ? "العقارات" : "Properties"}
+                {isArabic ? "المشاريع" : "Developments"}
               </span>
             </div>
             <h2 className={`text-brand-dark ${
@@ -109,7 +103,7 @@ export default function PropertyShowcase() {
                 ? "text-3xl md:text-4xl font-alexandria font-medium"
                 : "text-3xl md:text-4xl font-cormorant font-light"
             }`}>
-              {isArabic ? "وحداتنا السكنية" : "Our Residences"}
+              {isArabic ? "مشاريعنا المميزة" : "Signature Developments"}
             </h2>
           </motion.div>
 
@@ -171,15 +165,15 @@ export default function PropertyShowcase() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             style={{ cursor: "grab" }}
           >
-            {properties.map((property, i) => (
+            {projects.map((project, i) => (
               <motion.div
-                key={property.slug}
+                key={project.slug}
                 initial={{ opacity: 0, y: 24 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.7, delay: i * 0.05 }}
                 className="flex-shrink-0 w-[calc(100vw-48px)] md:w-[calc(50vw-48px)] lg:w-[calc(33.333vw-4rem)]"
               >
-                <PropertyCard property={property} />
+                <ProjectCard project={project} />
               </motion.div>
             ))}
           </motion.div>
@@ -188,7 +182,7 @@ export default function PropertyShowcase() {
         {/* Mobile Pagination */}
         <div className={`md:hidden flex items-center justify-between mt-8 ${isArabic ? "flex-row-reverse" : ""}`}>
           <div className={`flex gap-2 ${isArabic ? "flex-row-reverse" : ""}`}>
-            {properties.map((_, i) => (
+            {projects.map((_, i) => (
               <button
                 key={i}
                 onClick={() => goTo(i)}
