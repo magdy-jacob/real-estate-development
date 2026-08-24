@@ -7,7 +7,8 @@ import Navbar from "@/components/Navbar";
 import HeroConstruction from "@/components/HeroConstruction";
 import AboutSection from "@/components/AboutSection";
 import NumbersSection from "@/components/NumbersSection";
-import SignatureDevelopments from "@/components/SignatureDevelopments";
+import FutureProjectSection from "@/components/FutureProjectSection";
+import PropertyShowcase from "@/components/PropertyShowcase";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -37,8 +38,11 @@ export default function HomePage() {
         {/* 3. Numbers */}
         <NumbersSection />
 
-        {/* 4. Signature Developments */}
-        <SignatureDevelopments />
+        {/* 4. Featured project */}
+        <FutureProjectSection />
+
+        {/* 5. Properties */}
+        <PropertyShowcase />
 
         {/* 6. Contact */}
         <ContactSection />
